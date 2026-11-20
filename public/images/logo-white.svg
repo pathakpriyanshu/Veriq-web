@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Bow n Arrow">
+  <!-- Placeholder logo for dark backgrounds (footer). Replace with the real white/reversed logo. -->
+  <circle cx="24" cy="24" r="20" fill="#ffffff"/>
+  <circle cx="24" cy="24" r="12" fill="none" stroke="#2e8bc9" stroke-width="5"/>
+  <path d="M15 33 L33 15 M26 15 H33 V22" fill="none" stroke="#1b2a5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="54" y="31" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Bow n Arrow</text>
+</svg>

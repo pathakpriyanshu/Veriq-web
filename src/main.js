@@ -66,6 +66,12 @@ document.querySelectorAll('.nav-group').forEach((group) => {
   if (onThisPage) group.querySelector('.nav-trigger').classList.add('text-brand');
 });
 
+/* ---------- Header shadow on scroll ---------- */
+const siteHeader = document.querySelector('.site-header');
+const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.scrollY > 8);
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+
 /* ---------- Footer year ---------- */
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
@@ -89,9 +95,14 @@ async function sendForm(form) {
 }
 
 function setStatus(el, message, type) {
+  // Lighter colours when the form sits on the dark footer.
+  const dark = Boolean(el.closest('footer'));
+  const colours = dark
+    ? { error: 'text-red-300', success: 'text-green-300', info: 'text-slate-400' }
+    : { error: 'text-red-600', success: 'text-green-700', info: 'text-muted' };
   el.textContent = message;
-  el.classList.remove('text-red-600', 'text-green-700', 'text-muted');
-  el.classList.add(type === 'error' ? 'text-red-600' : type === 'success' ? 'text-green-700' : 'text-muted');
+  el.classList.remove(...Object.values(colours));
+  el.classList.add(colours[type] || colours.info);
 }
 
 // Messages shown under each field, keyed by field name.
