@@ -8,46 +8,41 @@
   <body>
     <!-- @include header.html -->
 
+    <!--
+      PHOTOS: images below are free Unsplash photos linked for preview only.
+      Before launch, replace them with your own photos (or download them into public/images/).
+    -->
+
     <main id="main">
-      <!-- ============ Hero ============ -->
-      <section class="border-b border-line bg-soft">
-        <div class="container-site grid items-center gap-12 py-16 md:py-24 lg:grid-cols-[1.1fr_1fr]">
-          <div>
-          
-            <h1 class="mt-5 text-4xl leading-[1.1] font-bold md:text-[3.25rem]">Accounting &amp; finance outsourcing for CPA, PE and finance teams</h1>
-            <p class="mt-6 max-w-xl text-lg leading-8 text-muted">
+      <!-- ============ Hero: full-width photo ============ -->
+      <section class="photo-overlay">
+        <img src="https://images.unsplash.com/photo-1549483249-f0b359d1e289?auto=format&fit=crop&w=2000&q=70" alt="" fetchpriority="high" />
+        <div class="container-site flex min-h-[min(80vh,760px)] flex-col justify-center py-24 md:py-32">
+          <div class="max-w-2xl">
+            <h1 class="reveal text-4xl leading-[1.08] font-semibold text-white md:text-6xl">Accounting &amp; finance outsourcing for CPA, PE and finance teams</h1>
+            <p class="reveal reveal-delay-1 mt-6 max-w-xl text-lg leading-8 text-slate-200">
               Your team, your workflows. Work directly with the people doing the work, with no layers in between. Secure, reviewed and delivered on time.
             </p>
-            <div class="mt-8 flex flex-wrap gap-3">
+            <div class="reveal reveal-delay-2 mt-9 flex flex-wrap gap-3">
               <a href="/contact.html" class="btn btn-primary">Book a Free 20-min Call</a>
-              <a href="/services.html" class="btn btn-outline">Explore Services</a>
+              <a href="/services.html" class="btn btn-ghost-white">Explore Services</a>
             </div>
-            <ul class="mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm text-ink">
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-brand" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.86a.75.75 0 0 0-1.22-.88l-3.24 4.5-1.6-1.6a.75.75 0 0 0-1.06 1.06l2.22 2.22a.75.75 0 0 0 1.14-.09l3.76-5.21Z" clip-rule="evenodd"/></svg>
-                Free pilot project
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-brand" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.86a.75.75 0 0 0-1.22-.88l-3.24 4.5-1.6-1.6a.75.75 0 0 0-1.06 1.06l2.22 2.22a.75.75 0 0 0 1.14-.09l3.76-5.21Z" clip-rule="evenodd"/></svg>
-                NDA on every engagement
-              </li>
-              <li class="flex items-center gap-2">
-                <svg class="h-5 w-5 shrink-0 text-brand" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm3.86-9.86a.75.75 0 0 0-1.22-.88l-3.24 4.5-1.6-1.6a.75.75 0 0 0-1.06 1.06l2.22 2.22a.75.75 0 0 0 1.14-.09l3.76-5.21Z" clip-rule="evenodd"/></svg>
-                US &amp; UK hours overlap
-              </li>
+            <ul class="reveal reveal-delay-3 mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-sm text-slate-200">
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-brand" aria-hidden="true"></span>Free pilot project</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-brand" aria-hidden="true"></span>NDA on every engagement</li>
+              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-brand" aria-hidden="true"></span>US &amp; UK hours overlap</li>
             </ul>
           </div>
-          <div class="rounded-2xl border border-line bg-white p-3 shadow-[0_20px_50px_-20px_rgba(27,42,94,0.25)]">
-            <img src="/images/hero.svg" alt="" width="560" height="440" class="w-full rounded-xl" />
-          </div>
         </div>
+        <!-- Simple flat accent block in the brand colour -->
+        <div class="absolute right-0 bottom-0 hidden h-3 w-1/3 bg-brand md:block" aria-hidden="true"></div>
       </section>
 
       <!-- ============ Tools strip ============ -->
-      <section class="border-b border-line bg-white py-8">
+      <section class="border-b border-line bg-white py-7">
         <div class="container-site flex flex-col items-center gap-5 lg:flex-row lg:justify-between">
-          <p class="shrink-0 text-sm font-semibold text-muted">We work in the tools you already use</p>
-          <ul class="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 font-heading text-base font-bold text-slate-400">
+          <p class="shrink-0 text-xs font-bold tracking-[0.16em] text-muted uppercase">We work in the tools you already use</p>
+          <ul class="flex flex-wrap items-center justify-center gap-x-10 gap-y-3 font-heading text-lg font-semibold text-slate-400">
             <li>QuickBooks</li>
             <li>Xero</li>
             <li>Sage</li>
@@ -59,25 +54,25 @@
         </div>
       </section>
 
-      <!-- ============ What we do ============ -->
+      <!-- ============ What we do: hairline grid ============ -->
       <section class="section" id="services">
         <div class="container-site">
-          <div class="section-head">
-            <p class="eyebrow">Our services</p>
-            <h2 class="section-title">What We Do</h2>
-            <p class="section-lead">End-to-end support across accounting, transactions, valuation, audit and tax, delivered by qualified professionals.</p>
+          <div class="reveal grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p class="eyebrow">Our services</p>
+              <h2 class="section-title">What We Do</h2>
+            </div>
+            <div class="lg:pb-2">
+              <p class="text-lg leading-8 text-muted">End-to-end support across accounting, transactions, valuation, audit and tax, delivered by qualified professionals.</p>
+            </div>
           </div>
 
-          <div class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-blue">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4Z"/><path d="M5 17a3 3 0 0 1 3-3h11M9 8h6"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Client Accounting Services</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Day-to-day accounting and month-end close, handled in your systems.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+          <div class="reveal grid-lines mt-14 md:grid-cols-2 lg:grid-cols-3">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">01</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Client Accounting Services</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Day-to-day accounting and month-end close, handled in your systems.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>Record-to-Report (R2R)</li>
                 <li>Accounts Payable (AP)</li>
                 <li>Accounts Receivable (AR)</li>
@@ -88,18 +83,14 @@
                 <li>Special Projects</li>
                 <li>Controller as a Service</li>
               </ul>
-              <a href="/services.html#client-accounting" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#client-accounting" class="link-arrow mt-8">Explore service</a>
             </article>
 
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-teal">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5M8.5 11h5M11 8.5v5"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Financial Due Diligence</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Extra capacity for deal teams on buy-side and sell-side transactions.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">02</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Financial Due Diligence</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Extra capacity for deal teams on buy-side and sell-side transactions.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>Buy-side Diligence</li>
                 <li>Sell-side Diligence</li>
                 <li>Working Capital Projects</li>
@@ -108,54 +99,42 @@
                 <li>Closing Review</li>
                 <li>SPA Advisory</li>
               </ul>
-              <a href="/services.html#due-diligence" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#due-diligence" class="link-arrow mt-8">Explore service</a>
             </article>
 
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-sand">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M4 16l5-5 4 3 7-8"/><path d="M15 6h5v5"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Valuations &amp; Modelling</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Well-documented valuations and models your stakeholders can rely on.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">03</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Valuations &amp; Modelling</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Well-documented valuations and models your stakeholders can rely on.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>Business Valuation</li>
                 <li>Tangible Asset Valuation</li>
                 <li>Complex Securities</li>
                 <li>PPA &amp; Goodwill Impairment</li>
                 <li>Financial Modelling</li>
               </ul>
-              <a href="/services.html#valuations" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#valuations" class="link-arrow mt-8">Explore service</a>
             </article>
 
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-lilac">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3Z"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Accounting Advisory</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Help with systems, policies and standards that shape your finance function.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">04</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Accounting Advisory</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Help with systems, policies and standards that shape your finance function.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>ERP Implementation Support</li>
                 <li>Technical Accounting</li>
                 <li>ESG (Environmental, Social &amp; Governance)</li>
                 <li>SOP Creation</li>
                 <li>Chart of Accounts Redesign</li>
               </ul>
-              <a href="/services.html#accounting-advisory" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#accounting-advisory" class="link-arrow mt-8">Explore service</a>
             </article>
 
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-teal">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Audit &amp; Assurance</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Trained audit staff supporting your teams from planning to file close.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">05</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Audit &amp; Assurance</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Trained audit staff supporting your teams from planning to file close.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>External Audit</li>
                 <li>Employee Benefit Plan (EBP) Audit</li>
                 <li>Internal Audit</li>
@@ -163,122 +142,123 @@
                 <li>SOX Audit</li>
                 <li>Other Capabilities</li>
               </ul>
-              <a href="/services.html#audit-assurance" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#audit-assurance" class="link-arrow mt-8">Explore service</a>
             </article>
 
-            <article class="card card-hover flex flex-col p-7">
-              <div class="flex items-center gap-4">
-                <div class="icon-tile bg-tint-blue">
-                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="m9.5 13.5 5-5M10 9h.01M14 13h.01"/></svg>
-                </div>
-                <h3 class="text-lg leading-snug font-bold">Tax Compliance</h3>
-              </div>
-              <p class="mt-4 text-sm leading-6 text-muted">Business, individual and indirect tax returns, reviewed before they reach you.</p>
-              <ul class="check-list mt-5 flex-1 border-t border-line pt-4">
+            <article class="group flex flex-col p-8 transition-colors hover:bg-soft lg:p-10">
+              <p class="font-heading text-sm font-semibold text-brand">06</p>
+              <h3 class="mt-4 text-2xl leading-snug font-semibold">Tax Compliance</h3>
+              <p class="mt-3 text-sm leading-6 text-muted">Business, individual and indirect tax returns, reviewed before they reach you.</p>
+              <ul class="check-list mt-6 flex-1">
                 <li>Business Tax (1120, 1065, 1120-S)</li>
                 <li>Individual Tax (Expat / Inpat / HNI)</li>
                 <li>Indirect Tax (Sales &amp; Use)</li>
                 <li>International Tax Compliance</li>
                 <li>Tax Consulting</li>
               </ul>
-              <a href="/services.html#tax-compliance" class="link-arrow mt-6">Explore service</a>
+              <a href="/services.html#tax-compliance" class="link-arrow mt-8">Explore service</a>
             </article>
           </div>
         </div>
       </section>
 
-      <!-- ============ Key highlights (PLACEHOLDER numbers: replace with real figures) ============ -->
-      <section class="bg-navy py-16 md:py-20">
-        <div class="container-site grid items-center gap-12 lg:grid-cols-[1fr_2fr]">
-          <div>
-            <p class="eyebrow text-sky-300 before:bg-sky-300">By the numbers</p>
-            <h2 class="mt-3 text-3xl font-bold text-white md:text-4xl">Key Highlights</h2>
+      <!-- ============ Key highlights: photo + navy panel (PLACEHOLDER numbers) ============ -->
+      <section class="grid lg:grid-cols-2">
+        <div class="relative min-h-[320px] overflow-hidden lg:min-h-[560px]">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1400&q=70" alt="Team reviewing work together in a meeting room" class="absolute inset-0 h-full w-full object-cover" loading="lazy" />
+        </div>
+        <div class="flex items-center bg-navy px-6 py-16 sm:px-10 lg:px-16 lg:py-20">
+          <div class="reveal w-full max-w-xl">
+            <p class="eyebrow text-sky-300">By the numbers</p>
+            <h2 class="mt-4 text-3xl font-semibold text-white md:text-[2.75rem] md:leading-[1.15]">Key Highlights</h2>
             <p class="mt-4 leading-7 text-slate-300">Steady growth built on long-term client relationships.</p>
+            <dl class="mt-10 divide-y divide-white/15 border-y border-white/15">
+              <div class="flex items-baseline justify-between gap-6 py-6">
+                <dt class="text-sm text-slate-300"><span class="block text-xs font-bold tracking-[0.16em] text-sky-300 uppercase">Trust</span>US &amp; UK clients</dt>
+                <dd class="font-heading text-5xl font-semibold text-white md:text-6xl">40+</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-6 py-6">
+                <dt class="text-sm text-slate-300"><span class="block text-xs font-bold tracking-[0.16em] text-sky-300 uppercase">Quality</span>Client satisfaction score</dt>
+                <dd class="font-heading text-5xl font-semibold text-white md:text-6xl">94%</dd>
+              </div>
+              <div class="flex items-baseline justify-between gap-6 py-6">
+                <dt class="text-sm text-slate-300"><span class="block text-xs font-bold tracking-[0.16em] text-sky-300 uppercase">People</span>Qualified professionals</dt>
+                <dd class="font-heading text-5xl font-semibold text-white md:text-6xl">175+</dd>
+              </div>
+            </dl>
           </div>
-          <dl class="grid gap-8 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-white/15">
-            <div class="sm:px-8">
-              <dt class="text-xs font-bold tracking-[0.14em] text-sky-300 uppercase">Trust</dt>
-              <dd class="mt-3 font-heading text-5xl font-bold text-white">40+</dd>
-              <dd class="mt-2 text-sm text-slate-300">US &amp; UK clients</dd>
-            </div>
-            <div class="sm:px-8">
-              <dt class="text-xs font-bold tracking-[0.14em] text-sky-300 uppercase">Quality</dt>
-              <dd class="mt-3 font-heading text-5xl font-bold text-white">94%</dd>
-              <dd class="mt-2 text-sm text-slate-300">Client satisfaction score</dd>
-            </div>
-            <div class="sm:px-8">
-              <dt class="text-xs font-bold tracking-[0.14em] text-sky-300 uppercase">People</dt>
-              <dd class="mt-3 font-heading text-5xl font-bold text-white">175+</dd>
-              <dd class="mt-2 text-sm text-slate-300">Qualified professionals</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <!-- ============ Why partner ============ -->
-      <section class="section">
-        <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.7fr]">
-          <div class="lg:sticky lg:top-32 lg:self-start">
-            <p class="eyebrow">Why us</p>
-            <h2 class="section-title">Why Partner With Bow n Arrow</h2>
-            <p class="section-lead">We work as an extension of your firm: same standards, same tools, and a team you can actually talk to.</p>
-            <a href="/about.html" class="btn btn-outline mt-8">About our firm</a>
+      <!-- ============ Why partner: staggered photo cards ============ -->
+      <section class="section bg-soft">
+        <div class="container-site">
+          <div class="reveal grid gap-8 lg:grid-cols-2 lg:items-end">
+            <div>
+              <p class="eyebrow">Why us</p>
+              <h2 class="section-title">Why Partner With Bow n Arrow</h2>
+            </div>
+            <div class="flex flex-col items-start gap-6 lg:pb-2">
+              <p class="text-lg leading-8 text-muted">We work as an extension of your firm: same standards, same tools, and a team you can actually talk to.</p>
+              <a href="/about.html" class="link-arrow">About our firm</a>
+            </div>
           </div>
-          <div class="grid gap-6 sm:grid-cols-2">
-            <div class="card p-7">
-              <div class="icon-tile">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="M6 9.5V15c0 1.7 2.7 3 6 3s6-1.3 6-3V9.5"/><path d="M21 7.5V13"/></svg>
+
+          <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:items-start">
+            <article class="group reveal bg-white">
+              <div class="aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1573164574572-cb89e39749b4?auto=format&fit=crop&w=800&q=70" alt="" class="img-zoom h-full w-full object-cover" loading="lazy" /></div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold">US &amp; UK&#8209;Trained Leadership</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">Our leaders know US GAAP, UK GAAP and IFRS, and how accounting firms run day to day, so work fits straight into your process.</p>
               </div>
-              <h3 class="mt-5 text-lg font-bold">US &amp; UK-Trained Leadership</h3>
-              <p class="mt-2 text-sm leading-6 text-muted">Our leaders know US GAAP, UK GAAP and IFRS, and how accounting firms run day to day, so work fits straight into your process.</p>
-            </div>
-            <div class="card p-7">
-              <div class="icon-tile">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12Z"/><path d="M8.5 11h7M8.5 14h4"/></svg>
+            </article>
+            <article class="group reveal reveal-delay-1 bg-white lg:mt-16">
+              <div class="aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1551135049-8a33b5883817?auto=format&fit=crop&w=800&q=70" alt="" class="img-zoom h-full w-full object-cover" loading="lazy" /></div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold">Direct Team Access</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">Talk directly to the professionals working on your engagements. Faster answers, faster turnaround, clear accountability.</p>
               </div>
-              <h3 class="mt-5 text-lg font-bold">Direct Team Access</h3>
-              <p class="mt-2 text-sm leading-6 text-muted">Talk directly to the professionals working on your engagements. Faster answers, faster turnaround, clear accountability.</p>
-            </div>
-            <div class="card p-7">
-              <div class="icon-tile">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+            </article>
+            <article class="group reveal reveal-delay-2 bg-white">
+              <div class="aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1580983218547-8333cb1d76b9?auto=format&fit=crop&w=800&q=70" alt="" class="img-zoom h-full w-full object-cover" loading="lazy" /></div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold">Flexible Engagement Models</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">A dedicated team member, project-based support or a fully managed offshore team. We set it up around what you need.</p>
               </div>
-              <h3 class="mt-5 text-lg font-bold">Flexible Engagement Models</h3>
-              <p class="mt-2 text-sm leading-6 text-muted">A dedicated team member, project-based support or a fully managed offshore team. We set it up around what you need.</p>
-            </div>
-            <div class="card p-7">
-              <div class="icon-tile">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9.4 5 2.8 5 5.8"/></svg>
+            </article>
+            <article class="group reveal reveal-delay-3 bg-white lg:mt-16">
+              <div class="aspect-[4/3] overflow-hidden"><img src="https://images.unsplash.com/photo-1541746972996-4e0b0f43e02a?auto=format&fit=crop&w=800&q=70" alt="" class="img-zoom h-full w-full object-cover" loading="lazy" /></div>
+              <div class="p-6">
+                <h3 class="text-xl font-semibold">Dedicated Offshore Teams</h3>
+                <p class="mt-3 text-sm leading-6 text-muted">A reliable extension of your firm: skilled accountants who work only on your clients, in your systems, on your schedule.</p>
               </div>
-              <h3 class="mt-5 text-lg font-bold">Dedicated Offshore Teams</h3>
-              <p class="mt-2 text-sm leading-6 text-muted">A reliable extension of your firm: skilled accountants who work only on your clients, in your systems, on your schedule.</p>
-            </div>
+            </article>
           </div>
         </div>
       </section>
 
       <!-- ============ Certifications & awards (PLACEHOLDERS: swap each <li> for the real badge image) ============ -->
-      <section class="border-y border-line bg-soft py-12">
-        <div class="container-site">
-          <p class="text-center text-sm font-semibold text-muted">Certifications &amp; recognition</p>
-          <ul class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-            <li class="flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-5 text-sm font-semibold text-slate-500">
+      <section class="border-b border-line bg-white py-12">
+        <div class="container-site flex flex-col gap-6 lg:flex-row lg:items-center">
+          <p class="shrink-0 text-xs font-bold tracking-[0.16em] text-muted uppercase lg:w-56">Certifications &amp; recognition</p>
+          <ul class="grid flex-1 grid-cols-2 gap-px border border-line bg-line sm:grid-cols-3 lg:grid-cols-5">
+            <li class="flex items-center justify-center gap-2 bg-white px-4 py-6 text-sm font-semibold text-slate-500">
               <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/></svg>
               Certification
             </li>
-            <li class="flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-5 text-sm font-semibold text-slate-500">
+            <li class="flex items-center justify-center gap-2 bg-white px-4 py-6 text-sm font-semibold text-slate-500">
               <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6l-8-3Z"/></svg>
               Certification
             </li>
-            <li class="flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-5 text-sm font-semibold text-slate-500">
+            <li class="flex items-center justify-center gap-2 bg-white px-4 py-6 text-sm font-semibold text-slate-500">
               <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/></svg>
               Award
             </li>
-            <li class="flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-5 text-sm font-semibold text-slate-500">
+            <li class="flex items-center justify-center gap-2 bg-white px-4 py-6 text-sm font-semibold text-slate-500">
               <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7L12 18l4.5 2.5-1.5-7"/></svg>
               Award
             </li>
-            <li class="flex items-center justify-center gap-2 rounded-lg border border-line bg-white px-4 py-5 text-sm font-semibold text-slate-500">
+            <li class="flex items-center justify-center gap-2 bg-white px-4 py-6 text-sm font-semibold text-slate-500">
               <svg class="h-5 w-5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8M8 8.5h8M8 15.5h5"/></svg>
               Membership
             </li>
@@ -286,84 +266,107 @@
         </div>
       </section>
 
-      <!-- ============ FAQ ============ -->
+      <!-- ============ FAQ: hairline rows ============ -->
       <section class="section" id="faq">
-        <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.7fr]">
-          <div>
+        <div class="container-site grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+          <div class="reveal lg:sticky lg:top-32 lg:self-start">
             <p class="eyebrow">FAQ</p>
             <h2 class="section-title">Frequently Asked Questions</h2>
             <p class="section-lead">Quick answers to what firms usually ask us before getting started.</p>
-            <div class="card mt-8 bg-soft p-6">
-              <p class="font-heading font-bold text-navy">Still have a question?</p>
+            <div class="mt-10 border-l-2 border-brand pl-5">
+              <p class="font-heading text-lg font-semibold text-navy">Still have a question?</p>
               <p class="mt-1 text-sm leading-6 text-muted">Talk to our team and get a straight answer.</p>
-              <a href="/contact.html" class="link-arrow mt-4">Get in touch</a>
+              <a href="/contact.html" class="link-arrow mt-3">Get in touch</a>
             </div>
           </div>
-          <div class="space-y-3">
-            <details class="faq-item card" open>
+          <div class="reveal reveal-delay-1 border-t border-line">
+            <details class="faq-item border-b border-line" open>
               <summary>Do you offer a pilot before full onboarding?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">Yes. Most clients start with a short, low-commitment pilot on a defined piece of work so you can judge quality, communication and turnaround before scaling up.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">Yes. Most clients start with a short, low-commitment pilot on a defined piece of work so you can judge quality, communication and turnaround before scaling up.</p>
             </details>
-            <details class="faq-item card">
+            <details class="faq-item border-b border-line">
               <summary>Can we scale quickly during peak periods?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">Yes. We keep trained capacity available for busy season and deal-heavy periods, so we can add people to your team at short notice and scale back afterwards.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">Yes. We keep trained capacity available for busy season and deal-heavy periods, so we can add people to your team at short notice and scale back afterwards.</p>
             </details>
-            <details class="faq-item card">
+            <details class="faq-item border-b border-line">
               <summary>What services can your team support?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">Client accounting, financial due diligence, valuations and modelling, accounting advisory, audit and assurance support, and tax compliance. See the <a href="/services.html" class="text-brand underline">services page</a> for the full list.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">Client accounting, financial due diligence, valuations and modelling, accounting advisory, audit and assurance support, and tax compliance. See the <a href="/services.html" class="text-brand underline">services page</a> for the full list.</p>
             </details>
-            <details class="faq-item card">
+            <details class="faq-item border-b border-line">
               <summary>How long does onboarding take?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">Typically two to four weeks, depending on system access, the number of entities and how much documentation already exists for your processes.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">Typically two to four weeks, depending on system access, the number of entities and how much documentation already exists for your processes.</p>
             </details>
-            <details class="faq-item card">
+            <details class="faq-item border-b border-line">
               <summary>How do you ensure quality control?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">Every deliverable goes through a documented review by a senior team member before it reaches you, with checklists agreed with you during onboarding.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">Every deliverable goes through a documented review by a senior team member before it reaches you, with checklists agreed with you during onboarding.</p>
             </details>
-            <details class="faq-item card">
+            <details class="faq-item border-b border-line">
               <summary>Is our data secure?</summary>
-              <p class="px-5 pb-5 text-sm leading-6 text-muted">We work inside your systems wherever possible, with role-based access, secure devices, NDAs for every team member and controls aligned to recognised security standards.</p>
+              <p class="px-5 pb-6 text-[15px] leading-7 text-muted">We work inside your systems wherever possible, with role-based access, secure devices, NDAs for every team member and controls aligned to recognised security standards.</p>
             </details>
           </div>
         </div>
       </section>
 
-      <!-- ============ Insights ============ -->
-      <section class="section border-t border-line bg-soft">
+      <!-- ============ Insights: horizontal scrolling row ============ -->
+      <section class="section border-t border-line bg-soft" data-rail>
         <div class="container-site">
-          <div class="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+          <div class="reveal flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
               <p class="eyebrow">Resources</p>
               <h2 class="section-title">Insights</h2>
             </div>
-            <a href="/insights.html" class="btn btn-outline">Visit Resources</a>
+            <div class="flex items-center gap-3">
+              <button type="button" class="rail-btn" data-rail-prev aria-label="Previous insights">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+              </button>
+              <button type="button" class="rail-btn" data-rail-next aria-label="Next insights">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+              </button>
+              <a href="/insights.html" class="btn btn-outline ml-2 hidden sm:inline-flex">Visit Resources</a>
+            </div>
           </div>
-          <div class="mt-10 grid gap-6 md:grid-cols-3">
-            <article class="card card-hover group overflow-hidden">
-              <img src="/images/placeholder.svg" alt="" width="640" height="400" class="aspect-[16/10] w-full object-cover" loading="lazy" />
-              <div class="p-6">
-                <p class="text-xs font-semibold tracking-wide text-brand uppercase">Data Security &middot; 5 min read</p>
-                <h3 class="mt-2 text-lg leading-snug font-bold group-hover:text-brand">Keeping Client Data Safe in Offshore Accounting Work</h3>
-                <a href="/insights.html#articles" class="link-arrow mt-4">Read more</a>
+
+          <div class="rail mt-10">
+            <a href="/insights.html#articles" class="group relative block aspect-[3/4] w-[78%] shrink-0 overflow-hidden sm:w-[46%] lg:w-[31%]">
+              <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=70" alt="" class="img-zoom absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 bg-white p-5">
+                <p class="text-xs font-bold tracking-[0.14em] text-brand uppercase">Data Security &middot; 5 min read</p>
+                <h3 class="mt-2 text-lg leading-snug font-semibold">Keeping Client Data Safe in Offshore Accounting Work</h3>
               </div>
-            </article>
-            <article class="card card-hover group overflow-hidden">
-              <img src="/images/placeholder.svg" alt="" width="640" height="400" class="aspect-[16/10] w-full object-cover" loading="lazy" />
-              <div class="p-6">
-                <p class="text-xs font-semibold tracking-wide text-brand uppercase">Industry &middot; 6 min read</p>
-                <h3 class="mt-2 text-lg leading-snug font-bold group-hover:text-brand">Where Outsourcing for Accounting Firms Is Heading Next</h3>
-                <a href="/insights.html#articles" class="link-arrow mt-4">Read more</a>
+            </a>
+            <a href="/insights.html#articles" class="group relative block aspect-[3/4] w-[78%] shrink-0 overflow-hidden sm:w-[46%] lg:w-[31%]">
+              <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=900&q=70" alt="" class="img-zoom absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 bg-white p-5">
+                <p class="text-xs font-bold tracking-[0.14em] text-brand uppercase">Industry &middot; 6 min read</p>
+                <h3 class="mt-2 text-lg leading-snug font-semibold">Where Outsourcing for Accounting Firms Is Heading Next</h3>
               </div>
-            </article>
-            <article class="card card-hover group overflow-hidden">
-              <img src="/images/placeholder.svg" alt="" width="640" height="400" class="aspect-[16/10] w-full object-cover" loading="lazy" />
-              <div class="p-6">
-                <p class="text-xs font-semibold tracking-wide text-brand uppercase">Guide &middot; 4 min read</p>
-                <h3 class="mt-2 text-lg leading-snug font-bold group-hover:text-brand">Choosing an Offshore Partner: What to Look For</h3>
-                <a href="/insights.html#articles" class="link-arrow mt-4">Read more</a>
+            </a>
+            <a href="/insights.html#articles" class="group relative block aspect-[3/4] w-[78%] shrink-0 overflow-hidden sm:w-[46%] lg:w-[31%]">
+              <img src="https://images.unsplash.com/photo-1562071707-7249ab429b2a?auto=format&fit=crop&w=900&q=70" alt="" class="img-zoom absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 bg-white p-5">
+                <p class="text-xs font-bold tracking-[0.14em] text-brand uppercase">Guide &middot; 4 min read</p>
+                <h3 class="mt-2 text-lg leading-snug font-semibold">Choosing an Offshore Partner: What to Look For</h3>
               </div>
-            </article>
+            </a>
+            <a href="/insights.html#webinars" class="group relative block aspect-[3/4] w-[78%] shrink-0 overflow-hidden sm:w-[46%] lg:w-[31%]">
+              <img src="https://images.unsplash.com/photo-1606836591695-4d58a73eba1e?auto=format&fit=crop&w=900&q=70" alt="" class="img-zoom absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 bg-white p-5">
+                <p class="text-xs font-bold tracking-[0.14em] text-brand uppercase">Webinar</p>
+                <h3 class="mt-2 text-lg leading-snug font-semibold">Getting Ready for Busy Season with an Offshore Team</h3>
+              </div>
+            </a>
+            <a href="/insights.html#case-studies" class="group relative block aspect-[3/4] w-[78%] shrink-0 overflow-hidden sm:w-[46%] lg:w-[31%]">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=900&q=70" alt="" class="img-zoom absolute inset-0 h-full w-full object-cover" loading="lazy" />
+              <div class="absolute inset-x-4 bottom-4 bg-white p-5">
+                <p class="text-xs font-bold tracking-[0.14em] text-brand uppercase">Case Study</p>
+                <h3 class="mt-2 text-lg leading-snug font-semibold">Cutting Month-End Close from 15 to 7 Days</h3>
+              </div>
+            </a>
           </div>
+
+          <!-- Scroll progress -->
+          <div class="mt-8 h-0.5 w-full bg-line"><div class="h-full bg-navy transition-[width] duration-300" data-rail-progress style="width: 30%"></div></div>
         </div>
       </section>
 

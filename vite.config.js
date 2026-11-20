@@ -32,6 +32,10 @@ function htmlPartials() {
 
 export default defineConfig({
   plugins: [htmlPartials(), tailwindcss()],
+  server: {
+    // Allow ngrok tunnel URLs (free random and static domains) to reach the dev server.
+    allowedHosts: ['.ngrok-free.dev', '.ngrok-free.app', '.ngrok.app'],
+  },
   build: {
     rolldownOptions: { input: pages },
   },

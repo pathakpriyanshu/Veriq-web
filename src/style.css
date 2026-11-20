@@ -3,7 +3,8 @@
 /* Brand tokens. Change these to rebrand the whole site. */
 @theme {
   --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+  /* Serif headings give the editorial "consulting firm" feel */
+  --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   --color-navy: #1b2a5e;
   --color-navy-dark: #131e45;
@@ -11,10 +12,10 @@
   --color-brand-dark: #2474aa;
   --color-ink: #1f2937;
   --color-muted: #5b6475;
-  --color-line: #e5e9f0;
-  --color-soft: #f6f8fb;
+  --color-line: #e2e6ee;
+  --color-soft: #f4f6f9;
 
-  /* Card header tints for the "What we do" grid */
+  /* Tints for icons and small accents */
   --color-tint-blue: #e3eef9;
   --color-tint-teal: #dcebe7;
   --color-tint-sand: #f2e9da;
@@ -42,40 +43,43 @@
 
 @layer components {
   .container-site {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
   .section {
-    @apply py-16 md:py-24;
+    @apply py-20 md:py-28;
   }
   /* Small label above a section title */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.14em] text-brand uppercase;
+    @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-brand uppercase;
   }
   .eyebrow::before {
     content: '';
-    @apply h-px w-6 bg-brand;
+    @apply h-px w-6 bg-current;
   }
   .section-head {
     @apply mx-auto max-w-2xl text-center;
   }
   .section-title {
-    @apply mt-3 text-3xl leading-tight font-bold md:text-4xl;
+    @apply mt-4 text-3xl leading-[1.15] font-semibold md:text-[2.75rem];
   }
   .section-lead {
-    @apply mt-4 text-lg leading-8 text-muted;
+    @apply mt-5 text-lg leading-8 text-muted;
   }
   .link-arrow {
-    @apply inline-flex items-center gap-1.5 text-sm font-semibold text-brand transition-colors hover:text-navy;
+    @apply inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-navy;
   }
   .link-arrow::after {
     content: '\2192';
     @apply transition-transform;
   }
-  .link-arrow:hover::after {
-    @apply translate-x-0.5;
+  .link-arrow:hover::after,
+  .group:hover .link-arrow::after {
+    @apply translate-x-1;
   }
+
+  /* Buttons: square corners, like most consulting sites */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors;
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3.5 text-sm font-semibold transition-colors;
   }
   /* Use together with .btn, e.g. class="btn btn-primary" */
   .btn-primary {
@@ -91,26 +95,54 @@
     @apply bg-white text-navy hover:bg-tint-blue;
   }
   .btn-ghost-white {
-    @apply border border-white/30 text-white hover:bg-white/10;
+    @apply border border-white/40 text-white hover:bg-white hover:text-navy;
   }
+
+  /* Cards: square, hairline border, no heavy shadow */
   .card {
-    @apply rounded-lg border border-line bg-white shadow-[0_1px_2px_rgba(16,24,40,0.04)];
+    @apply border border-line bg-white;
   }
-  /* Cards that are links or have links: gentle lift on hover */
   .card-hover {
-    @apply transition duration-200 hover:border-brand/40 hover:shadow-[0_8px_24px_rgba(16,24,40,0.08)];
+    @apply transition duration-200 hover:border-navy/30 hover:shadow-[0_12px_32px_-12px_rgba(16,24,40,0.18)];
   }
   .icon-tile {
-    @apply flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-tint-blue text-brand;
+    @apply flex h-11 w-11 shrink-0 items-center justify-center bg-tint-blue text-brand;
   }
+
+  /* A grid whose cells are separated by 1px lines (the classic consulting "table" grid) */
+  .grid-lines {
+    @apply grid gap-px border border-line bg-line;
+  }
+  .grid-lines > * {
+    @apply bg-white;
+  }
+
+  /* Photo with a dark gradient so white text on top stays readable */
+  .photo-overlay {
+    @apply relative isolate overflow-hidden;
+  }
+  .photo-overlay > img {
+    @apply absolute inset-0 -z-10 h-full w-full object-cover;
+  }
+  .photo-overlay::after {
+    content: '';
+    /* Darker on phones, where text runs across the whole photo */
+    @apply absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark/90 via-navy-dark/80 to-navy-dark/65 md:via-navy-dark/60 md:to-navy-dark/10;
+  }
+
+  /* Image zooms very slightly on hover inside a .group */
+  .img-zoom {
+    @apply transition-transform duration-700 ease-out group-hover:scale-[1.04];
+  }
+
   .bullet-list li {
     @apply relative py-1.5 pl-4 text-sm text-ink;
   }
   .bullet-list li::before {
     content: '';
-    @apply absolute top-3.5 left-0 h-1.5 w-1.5 rounded-full bg-brand;
+    @apply absolute top-3.5 left-0 h-1.5 w-1.5 bg-brand;
   }
-  /* List with small check marks (used in the "What We Do" cards) */
+  /* List with small check marks */
   .check-list li {
     @apply relative py-1.5 pl-6 text-sm text-ink;
   }
@@ -119,8 +151,32 @@
     @apply absolute top-[0.65rem] left-1 h-2.5 w-1.5 rotate-45 border-r-2 border-b-2 border-brand;
   }
 
+  /* Inner page header: navy band with a faint city photo */
   .page-hero {
-    @apply border-b border-line bg-soft py-14 md:py-20;
+    @apply relative isolate overflow-hidden bg-navy-dark py-16 md:py-24;
+  }
+  .page-hero::before {
+    content: '';
+    @apply absolute inset-0 -z-20 bg-cover bg-center opacity-35;
+    background-image: url('https://images.unsplash.com/photo-1480449649358-ee14c6ee0b17?auto=format&fit=crop&w=1800&q=60');
+  }
+  .page-hero::after {
+    content: '';
+    @apply absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark via-navy-dark/85 to-navy-dark/40;
+  }
+  /* "!" = important, so these win over the text colour classes already on each page's hero */
+  .page-hero h1 {
+    @apply text-white!;
+  }
+  .page-hero p {
+    @apply text-slate-300!;
+  }
+  .page-hero .breadcrumb,
+  .page-hero .breadcrumb [aria-current] {
+    @apply text-slate-300!;
+  }
+  .page-hero .breadcrumb a:hover {
+    @apply text-white;
   }
   .breadcrumb {
     @apply flex items-center gap-2 text-sm text-muted;
@@ -130,7 +186,7 @@
   }
   .breadcrumb li + li::before {
     content: '/';
-    @apply mr-2 text-slate-300;
+    @apply mr-2 opacity-50;
   }
 
   /* Header gets a soft shadow once the page is scrolled */
@@ -138,7 +194,7 @@
     @apply shadow-[0_4px_20px_rgba(16,24,40,0.06)];
   }
   .prose-legal h2 {
-    @apply mt-10 mb-3 text-xl font-bold;
+    @apply mt-10 mb-3 text-2xl font-semibold;
   }
   .prose-legal p,
   .prose-legal li {
@@ -153,10 +209,10 @@
     @apply mb-1.5 block text-sm font-semibold text-navy;
   }
   .field-input {
-    @apply w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+    @apply w-full border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
   }
   .field-input-dark {
-    @apply w-full rounded-md border border-white/15 bg-white/5 px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none;
+    @apply w-full border border-white/15 bg-white/5 px-3.5 py-3 text-sm text-white placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none;
   }
   .field-input[aria-invalid='true'] {
     @apply border-red-500 focus:ring-red-500/20;
@@ -173,18 +229,68 @@
     @apply visible translate-y-0 opacity-100;
   }
 
-  /* FAQ accordion built on <details> */
+  /* FAQ accordion built on <details>: hairline rows, no boxes */
   .faq-item summary {
-    @apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-navy;
+    @apply flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-heading text-lg font-semibold text-navy;
   }
   .faq-item summary::-webkit-details-marker {
     display: none;
   }
   .faq-item summary::after {
     content: '+';
-    @apply text-2xl leading-none font-normal text-brand;
+    @apply font-sans text-2xl leading-none font-light text-brand;
   }
   .faq-item[open] summary::after {
     content: '\2212';
+  }
+
+  /* Horizontal scrolling row of cards (Insights) */
+  .rail {
+    @apply flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+  .rail > * {
+    @apply snap-start;
+  }
+  .rail-btn {
+    @apply inline-flex h-11 w-11 items-center justify-center border border-navy/25 text-navy transition-colors hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-30;
+  }
+}
+
+/* Gentle fade-up as sections scroll into view. Only active when JS has run,
+   and switched off for people who prefer reduced motion. */
+@layer utilities {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  .js .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .js .reveal-delay-1 {
+    transition-delay: 0.08s;
+  }
+  .js .reveal-delay-2 {
+    transition-delay: 0.16s;
+  }
+  .js .reveal-delay-3 {
+    transition-delay: 0.24s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    .js .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
   }
 }

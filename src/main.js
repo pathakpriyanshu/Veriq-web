@@ -72,6 +72,46 @@ const updateHeader = () => siteHeader?.classList.toggle('is-scrolled', window.sc
 updateHeader();
 window.addEventListener('scroll', updateHeader, { passive: true });
 
+/* ---------- Fade-up on scroll (elements with class "reveal") ---------- */
+const revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target); // animate once only
+        }
+      });
+    },
+    { rootMargin: '0px 0px -10% 0px', threshold: 0.1 },
+  );
+  revealEls.forEach((el) => revealObserver.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add('is-visible'));
+}
+
+/* ---------- Horizontal card rows: arrow buttons + progress bar ---------- */
+document.querySelectorAll('[data-rail]').forEach((wrap) => {
+  const rail = wrap.querySelector('.rail');
+  const prev = wrap.querySelector('[data-rail-prev]');
+  const next = wrap.querySelector('[data-rail-next]');
+  const bar = wrap.querySelector('[data-rail-progress]');
+  const step = () => (rail.firstElementChild?.getBoundingClientRect().width || 300) + 24;
+
+  const update = () => {
+    const max = rail.scrollWidth - rail.clientWidth;
+    if (prev) prev.disabled = rail.scrollLeft <= 4;
+    if (next) next.disabled = rail.scrollLeft >= max - 4;
+    if (bar) bar.style.width = `${max > 0 ? Math.max(12, ((rail.scrollLeft + rail.clientWidth) / rail.scrollWidth) * 100) : 100}%`;
+  };
+  prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
+  next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
+  rail.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+
 /* ---------- Footer year ---------- */
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
