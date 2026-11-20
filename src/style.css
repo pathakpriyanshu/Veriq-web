@@ -2,21 +2,27 @@
 
 /* Brand tokens. Change these to rebrand the whole site. */
 @theme {
-  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
-  /* Serif headings give the editorial "consulting firm" feel */
+  /* Neutral grotesque for text and card titles; serif only for big headlines (the PwC split) */
+  --font-sans: 'Public Sans', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
-  --color-navy: #1b2a5e;
-  --color-navy-dark: #131e45;
-  --color-brand: #2e8bc9;
-  --color-brand-dark: #2474aa;
-  --color-ink: #1f2937;
-  --color-muted: #5b6475;
-  --color-line: #e2e6ee;
-  --color-soft: #f4f6f9;
+  /* Olive + charcoal palette (PwC-style: one dark neutral, one strong accent).
+     The token names are kept from the blue version so no page needed changing.
+     Blue version, to switch back: navy #1b2a5e, navy-dark #131e45, brand #2e8bc9,
+     brand-dark #2474aa, brand-light #7dd3fc, ink #1f2937, muted #5b6475,
+     line #e2e6ee, soft #f4f6f9, tint-blue #e3eef9 */
+  --color-navy: #2a2f22; /* dark olive-charcoal: headings, dark panels */
+  --color-navy-dark: #1a1d15; /* near-black: footer, photo overlays */
+  --color-brand: #6b7a1f; /* olive accent: buttons, links */
+  --color-brand-dark: #55611a;
+  --color-brand-light: #c9d48c; /* accent on dark backgrounds */
+  --color-ink: #24271f;
+  --color-muted: #5e6156;
+  --color-line: #e4e4dc;
+  --color-soft: #f2f4e7; /* the accent at ~8% opacity: tinted sections, like PwC's peach */
 
   /* Tints for icons and small accents */
-  --color-tint-blue: #e3eef9;
+  --color-tint-blue: #eef1dc;
   --color-tint-teal: #dcebe7;
   --color-tint-sand: #f2e9da;
   --color-tint-lilac: #ebe7f5;
@@ -31,7 +37,11 @@
     @apply bg-white font-sans text-ink antialiased;
   }
   h1, h2, h3, h4 {
-    @apply font-heading tracking-tight text-balance text-navy;
+    @apply tracking-tight text-balance text-navy;
+  }
+  /* Serif for headlines only; smaller titles stay in the sans */
+  h1, h2 {
+    @apply font-heading;
   }
   ::selection {
     @apply bg-brand/20;
@@ -50,11 +60,7 @@
   }
   /* Small label above a section title */
   .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-brand uppercase;
-  }
-  .eyebrow::before {
-    content: '';
-    @apply h-px w-6 bg-current;
+    @apply text-sm font-semibold text-brand;
   }
   .section-head {
     @apply mx-auto max-w-2xl text-center;
@@ -93,6 +99,10 @@
   }
   .btn-white {
     @apply bg-white text-navy hover:bg-tint-blue;
+  }
+  /* Pale accent button for tinted sections (PwC's light "Read more") */
+  .btn-soft {
+    @apply bg-brand-light text-navy hover:bg-brand hover:text-white;
   }
   .btn-ghost-white {
     @apply border border-white/40 text-white hover:bg-white hover:text-navy;
@@ -143,12 +153,12 @@
     @apply absolute top-3.5 left-0 h-1.5 w-1.5 bg-brand;
   }
   /* List with small check marks */
-  .check-list li {
-    @apply relative py-1.5 pl-6 text-sm text-ink;
+  /* Service list: plain rows split by hairlines, like an index (no tick icons) */
+  .check-list {
+    @apply border-t border-line;
   }
-  .check-list li::before {
-    content: '';
-    @apply absolute top-[0.65rem] left-1 h-2.5 w-1.5 rotate-45 border-r-2 border-b-2 border-brand;
+  .check-list li {
+    @apply border-b border-line py-2.5 text-[15px] text-ink;
   }
 
   /* Inner page header: navy band with a faint city photo */
@@ -166,14 +176,14 @@
   }
   /* "!" = important, so these win over the text colour classes already on each page's hero */
   .page-hero h1 {
-    @apply text-white!;
+    @apply font-normal! text-white!;
   }
   .page-hero p {
-    @apply text-slate-300!;
+    @apply text-stone-300!;
   }
   .page-hero .breadcrumb,
   .page-hero .breadcrumb [aria-current] {
-    @apply text-slate-300!;
+    @apply text-stone-300!;
   }
   .page-hero .breadcrumb a:hover {
     @apply text-white;
@@ -209,10 +219,10 @@
     @apply mb-1.5 block text-sm font-semibold text-navy;
   }
   .field-input {
-    @apply w-full border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+    @apply w-full border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
   }
   .field-input-dark {
-    @apply w-full border border-white/15 bg-white/5 px-3.5 py-3 text-sm text-white placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none;
+    @apply w-full border border-white/15 bg-white/5 px-3.5 py-3 text-sm text-white placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none;
   }
   .field-input[aria-invalid='true'] {
     @apply border-red-500 focus:ring-red-500/20;
@@ -231,7 +241,7 @@
 
   /* FAQ accordion built on <details>: hairline rows, no boxes */
   .faq-item summary {
-    @apply flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 font-heading text-lg font-semibold text-navy;
+    @apply flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 text-lg font-medium text-navy;
   }
   .faq-item summary::-webkit-details-marker {
     display: none;

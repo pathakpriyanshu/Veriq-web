@@ -138,7 +138,7 @@ function setStatus(el, message, type) {
   // Lighter colours when the form sits on the dark footer.
   const dark = Boolean(el.closest('footer'));
   const colours = dark
-    ? { error: 'text-red-300', success: 'text-green-300', info: 'text-slate-400' }
+    ? { error: 'text-red-300', success: 'text-green-300', info: 'text-stone-400' }
     : { error: 'text-red-600', success: 'text-green-700', info: 'text-muted' };
   el.textContent = message;
   el.classList.remove(...Object.values(colours));
