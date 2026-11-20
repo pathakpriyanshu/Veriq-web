@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head.html -->
+    <title>Contact Us | Bow n Arrow</title>
+    <meta name="description" content="Book a free 20-minute call or send us a message. We reply within one business day." />
+  </head>
+  <body>
+    <!-- @include header.html -->
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container-site">
+          <p class="text-sm font-semibold tracking-wide text-brand uppercase">Contact Us</p>
+          <h1 class="mt-3 max-w-3xl text-4xl font-bold md:text-5xl">Let's start a conversation</h1>
+          <p class="mt-5 max-w-2xl text-lg leading-8 text-muted">Tell us a little about your firm and what you need. We'll reply within one business day to set up a free 20-minute call.</p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container-site grid gap-10 lg:grid-cols-[1.6fr_1fr]">
+          <!-- Form -->
+          <form id="contact-form" class="card space-y-5 p-6 md:p-8" novalidate>
+            <input type="hidden" name="subject" value="New enquiry from website" />
+            <input type="hidden" name="from_name" value="Website contact form" />
+            <!-- Honeypot: hidden from people, bots fill it in and get rejected -->
+            <input type="checkbox" name="botcheck" class="hidden" tabindex="-1" autocomplete="off" />
+
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div>
+                <label for="name" class="field-label">Full name *</label>
+                <input id="name" name="name" type="text" required minlength="2" autocomplete="name" class="field-input" aria-describedby="name-error" />
+                <p id="name-error" class="field-error"></p>
+              </div>
+              <div>
+                <label for="email" class="field-label">Work email *</label>
+                <input id="email" name="email" type="email" required autocomplete="email" class="field-input" aria-describedby="email-error" />
+                <p id="email-error" class="field-error"></p>
+              </div>
+              <div>
+                <label for="company" class="field-label">Company *</label>
+                <input id="company" name="company" type="text" required autocomplete="organization" class="field-input" aria-describedby="company-error" />
+                <p id="company-error" class="field-error"></p>
+              </div>
+              <div>
+                <label for="phone" class="field-label">Phone</label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" class="field-input" />
+              </div>
+              <div>
+                <label for="country" class="field-label">Country *</label>
+                <select id="country" name="country" required class="field-input" aria-describedby="country-error">
+                  <option value="">Select a country</option>
+                  <option>United States</option>
+                  <option>United Kingdom</option>
+                  <option>Other</option>
+                </select>
+                <p id="country-error" class="field-error"></p>
+              </div>
+              <div>
+                <label for="service" class="field-label">Service of interest *</label>
+                <select id="service" name="service" required class="field-input" aria-describedby="service-error">
+                  <option value="">Select a service</option>
+                  <option>Client Accounting Services</option>
+                  <option>Financial Due Diligence</option>
+                  <option>Valuations &amp; Modelling</option>
+                  <option>Accounting Advisory</option>
+                  <option>Audit &amp; Assurance</option>
+                  <option>Tax Compliance</option>
+                  <option>Not sure yet</option>
+                </select>
+                <p id="service-error" class="field-error"></p>
+              </div>
+            </div>
+
+            <div>
+              <label for="message" class="field-label">How can we help? *</label>
+              <textarea id="message" name="message" rows="5" required minlength="20" class="field-input" aria-describedby="message-error"></textarea>
+              <p id="message-error" class="field-error"></p>
+            </div>
+
+            <div>
+              <label class="flex items-start gap-3 text-sm leading-6 text-muted">
+                <input type="checkbox" name="consent" required class="mt-1 h-4 w-4 accent-brand" aria-describedby="consent-error" />
+                <span>I agree that Bow n Arrow may use these details to respond to my enquiry, as described in the <a href="/privacy.html" class="text-brand underline">Privacy Policy</a>. *</span>
+              </label>
+              <p id="consent-error" class="field-error"></p>
+            </div>
+
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center">
+              <button type="submit" class="btn btn-primary disabled:opacity-60">Send Message</button>
+              <p class="form-status text-sm" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <!-- Contact details (PLACEHOLDERS) -->
+          <aside class="space-y-6">
+            <div class="card p-6">
+              <h2 class="text-lg font-bold">Email</h2>
+              <a href="mailto:hello@example.com" class="mt-2 block text-brand hover:text-navy">hello@example.com</a>
+            </div>
+            <div class="card p-6">
+              <h2 class="text-lg font-bold">Phone</h2>
+              <p class="mt-2 text-sm text-muted">US: <a href="tel:+10000000000" class="hover:text-brand">+1 (000) 000-0000</a></p>
+              <p class="mt-1 text-sm text-muted">UK: <a href="tel:+440000000000" class="hover:text-brand">+44 (0)00 0000 0000</a></p>
+            </div>
+            <div class="card p-6">
+              <h2 class="text-lg font-bold">Office</h2>
+              <address class="mt-2 text-sm leading-6 text-muted not-italic">Office address line 1<br />City, State, Postcode<br />Country</address>
+            </div>
+            <div class="card bg-tint-blue p-6">
+              <h2 class="text-lg font-bold">Prefer a quick call?</h2>
+              <p class="mt-2 text-sm leading-6 text-muted">Book a free 20-minute call with our team to talk through your needs.</p>
+              <!-- Replace href with a Calendly / Microsoft Bookings link when ready -->
+              <a href="mailto:hello@example.com?subject=Book%20a%2020-min%20call" class="btn btn-navy mt-4">Book a call</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- @include footer.html -->
+  </body>
+</html>

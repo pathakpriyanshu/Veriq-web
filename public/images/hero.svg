@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="440" viewBox="0 0 560 440" role="img" aria-label="Illustration of a financial report">
+  <!-- Placeholder illustration. Replace with a real photo of the team or office (same file name, or update index.html). -->
+  <rect x="0" y="0" width="560" height="440" rx="16" fill="#e3eef9"/>
+  <rect x="60" y="50" width="330" height="250" rx="10" fill="#ffffff" stroke="#d6e2ef"/>
+  <rect x="85" y="75" width="140" height="12" rx="6" fill="#1b2a5e"/>
+  <rect x="85" y="97" width="90" height="8" rx="4" fill="#c4d3e3"/>
+  <line x1="85" y1="270" x2="365" y2="270" stroke="#d6e2ef" stroke-width="2"/>
+  <rect x="105" y="200" width="32" height="70" rx="4" fill="#c4d3e3"/>
+  <rect x="160" y="170" width="32" height="100" rx="4" fill="#2e8bc9"/>
+  <rect x="215" y="185" width="32" height="85" rx="4" fill="#c4d3e3"/>
+  <rect x="270" y="140" width="32" height="130" rx="4" fill="#2e8bc9"/>
+  <rect x="325" y="120" width="32" height="150" rx="4" fill="#1b2a5e"/>
+  <rect x="300" y="210" width="220" height="180" rx="10" fill="#ffffff" stroke="#d6e2ef"/>
+  <rect x="325" y="235" width="110" height="10" rx="5" fill="#1b2a5e"/>
+  <rect x="325" y="268" width="170" height="8" rx="4" fill="#e5e9f0"/>
+  <rect x="325" y="268" width="120" height="8" rx="4" fill="#2e8bc9"/>
+  <rect x="325" y="298" width="170" height="8" rx="4" fill="#e5e9f0"/>
+  <rect x="325" y="298" width="150" height="8" rx="4" fill="#1b2a5e"/>
+  <rect x="325" y="328" width="170" height="8" rx="4" fill="#e5e9f0"/>
+  <rect x="325" y="328" width="90" height="8" rx="4" fill="#2e8bc9"/>
+  <rect x="325" y="358" width="70" height="8" rx="4" fill="#c4d3e3"/>
+  <circle cx="110" cy="360" r="38" fill="#ffffff" stroke="#d6e2ef"/>
+  <path d="M93 361 l12 12 l23 -25" fill="none" stroke="#2e8bc9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

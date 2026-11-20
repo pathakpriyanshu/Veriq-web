@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+
+/* Brand tokens. Change these to rebrand the whole site. */
+@theme {
+  --font-sans: 'Open Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Roboto', ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #1b2a5e;
+  --color-navy-dark: #131e45;
+  --color-brand: #2e8bc9;
+  --color-brand-dark: #2474aa;
+  --color-ink: #1f2937;
+  --color-muted: #5b6475;
+  --color-line: #e5e9f0;
+  --color-soft: #f6f8fb;
+
+  /* Card header tints for the "What we do" grid */
+  --color-tint-blue: #e3eef9;
+  --color-tint-teal: #dcebe7;
+  --color-tint-sand: #f2e9da;
+  --color-tint-lilac: #ebe7f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading text-navy;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand;
+  }
+}
+
+@layer components {
+  .container-site {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+  .section {
+    @apply py-16 md:py-20;
+  }
+  .section-title {
+    @apply text-center text-3xl font-bold md:text-4xl;
+  }
+  .section-lead {
+    @apply mx-auto mt-4 max-w-2xl text-center text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-6 py-3 text-sm font-semibold transition-colors;
+  }
+  /* Use together with .btn, e.g. class="btn btn-primary" */
+  .btn-primary {
+    @apply bg-brand text-white hover:bg-brand-dark;
+  }
+  .btn-navy {
+    @apply bg-navy text-white hover:bg-navy-dark;
+  }
+  .btn-outline {
+    @apply border border-navy text-navy hover:bg-navy hover:text-white;
+  }
+  .btn-white {
+    @apply bg-white text-navy hover:bg-tint-blue;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-white shadow-sm;
+  }
+  .bullet-list li {
+    @apply relative py-1.5 pl-4 text-sm text-ink;
+  }
+  .bullet-list li::before {
+    content: '';
+    @apply absolute top-3.5 left-0 h-1.5 w-1.5 rounded-full bg-brand;
+  }
+  .page-hero {
+    @apply bg-soft py-14 md:py-20;
+  }
+  .prose-legal h2 {
+    @apply mt-10 mb-3 text-xl font-bold;
+  }
+  .prose-legal p,
+  .prose-legal li {
+    @apply mb-3 leading-7 text-muted;
+  }
+  .prose-legal ul {
+    @apply list-disc pl-6;
+  }
+
+  /* Form fields */
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
+  }
+  .field-input[aria-invalid='true'] {
+    @apply border-red-500 focus:ring-red-500/20;
+  }
+  .field-error {
+    @apply mt-1 hidden text-xs text-red-600;
+  }
+  .field-error.is-visible {
+    @apply block;
+  }
+
+  /* Desktop dropdown opened by click (hover/focus are handled by Tailwind classes) */
+  .nav-group.open .nav-menu {
+    @apply visible translate-y-0 opacity-100;
+  }
+
+  /* FAQ accordion built on <details> */
+  .faq-item summary {
+    @apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 font-semibold text-navy;
+  }
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::after {
+    content: '+';
+    @apply text-2xl leading-none font-normal text-brand;
+  }
+  .faq-item[open] summary::after {
+    content: '\2212';
+  }
+}

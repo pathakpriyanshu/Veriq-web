@@ -1,0 +1,38 @@
+import { defineConfig } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
+import { readFileSync, readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+
+const root = import.meta.dirname;
+const partialsDir = resolve(root, 'partials');
+
+// Every .html file in the project root is a page.
+const pages = Object.fromEntries(
+  readdirSync(root)
+    .filter((f) => f.endsWith('.html'))
+    .map((f) => [f.replace('.html', ''), resolve(root, f)]),
+);
+
+// Replaces <!-- @include header.html --> with the contents of partials/header.html,
+// so the header and footer live in one place but every built page is plain HTML.
+function htmlPartials() {
+  const include = (html) =>
+    html.replace(/<!--\s*@include\s+([\w.-]+)\s*-->/g, (_, name) =>
+      include(readFileSync(resolve(partialsDir, name), 'utf8')),
+    );
+
+  return {
+    name: 'html-partials',
+    transformIndexHtml: { order: 'pre', handler: include },
+    handleHotUpdate({ file, server }) {
+      if (file.replace(/\\/g, '/').includes('/partials/')) server.ws.send({ type: 'full-reload' });
+    },
+  };
+}
+
+export default defineConfig({
+  plugins: [htmlPartials(), tailwindcss()],
+  build: {
+    rolldownOptions: { input: pages },
+  },
+});
