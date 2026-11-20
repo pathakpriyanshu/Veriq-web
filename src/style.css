@@ -6,16 +6,18 @@
   --font-sans: 'Public Sans', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
-  /* Olive + charcoal palette (PwC-style: one dark neutral, one strong accent).
-     The token names are kept from the blue version so no page needed changing.
+  /* Olive + orange palette (from the suggested scheme: #2C3312, #617129, #E9E49D, #FA8334).
+     Olive does the everyday work; orange is the bold accent, used sparingly like PwC's orange.
+     Token names are kept from the first (blue) version so no page needed changing.
      Blue version, to switch back: navy #1b2a5e, navy-dark #131e45, brand #2e8bc9,
-     brand-dark #2474aa, brand-light #7dd3fc, ink #1f2937, muted #5b6475,
-     line #e2e6ee, soft #f4f6f9, tint-blue #e3eef9 */
-  --color-navy: #2a2f22; /* dark olive-charcoal: headings, dark panels */
-  --color-navy-dark: #1a1d15; /* near-black: footer, photo overlays */
-  --color-brand: #6b7a1f; /* olive accent: buttons, links */
-  --color-brand-dark: #55611a;
-  --color-brand-light: #c9d48c; /* accent on dark backgrounds */
+     brand-dark #2474aa, ink #1f2937, muted #5b6475, line #e2e6ee, soft #f4f6f9 */
+  --color-navy: #2c3312; /* deep olive: headings, dark panels */
+  --color-navy-dark: #1d220c; /* near-black olive: footer, photo overlays */
+  --color-brand: #617129; /* olive: links, labels, small accents */
+  --color-brand-dark: #4e5b20;
+  --color-brand-light: #e9e49d; /* pale olive-cream: labels on dark, soft buttons */
+  --color-accent: #fa8334; /* orange: main buttons and a few bold moments */
+  --color-accent-hover: #fb9d5e;
   --color-ink: #24271f;
   --color-muted: #5e6156;
   --color-line: #e4e4dc;
@@ -89,7 +91,8 @@
   }
   /* Use together with .btn, e.g. class="btn btn-primary" */
   .btn-primary {
-    @apply bg-brand text-white hover:bg-brand-dark;
+    /* Dark text on orange: white on this orange is too faint to read */
+    @apply bg-accent text-navy hover:bg-accent-hover;
   }
   .btn-navy {
     @apply bg-navy text-white hover:bg-navy-dark;

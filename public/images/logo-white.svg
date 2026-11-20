@@ -1,7 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Bow n Arrow">
-  <!-- Placeholder logo for dark backgrounds (footer). Replace with the real white/reversed logo. -->
-  <circle cx="24" cy="24" r="20" fill="#ffffff"/>
-  <circle cx="24" cy="24" r="12" fill="none" stroke="#6b7a1f" stroke-width="5"/>
-  <path d="M15 33 L33 15 M26 15 H33 V22" fill="none" stroke="#2a2f22" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="54" y="31" font-family="Roboto, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Bow n Arrow</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Broadframe Consulting Group">
+  <!-- Reversed BF mark for dark backgrounds (footer): lighter olive so the B stays visible. -->
+  <g fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20.5 8 H15 C7.5 8 7.5 23 15 23 H20.5 M15 23 C6 23 6 40 15 40 H20.5" stroke="#a9b85a"/>
+    <path d="M41 8 H28.5 V40 M28.5 23 H37.5" stroke="#fa8334"/>
+  </g>
+  <text x="54" y="24" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Broadframe</text>
+  <text x="54.5" y="39" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.25" fill="#e9e49d">CONSULTING GROUP</text>
 </svg>

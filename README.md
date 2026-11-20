@@ -1,4 +1,4 @@
-# Bow n Arrow website
+# Broadframe Consulting Group website
 
 Plain HTML + Tailwind CSS + a little JavaScript, built with Vite. No framework, no backend.
 
@@ -24,7 +24,7 @@ npm run build    # static site in dist/, upload anywhere (Netlify, Vercel, Cloud
 ## Before going live, replace
 
 - [ ] Logo: `public/images/logo.svg` and `favicon.svg`
-- [ ] Company name "Bow n Arrow" (search all files)
+- [ ] Company name "Broadframe Consulting Group" (search all files)
 - [ ] Hero illustration `public/images/hero.svg` and `placeholder.svg` images
 - [ ] Key Highlights numbers on the home page (40+, 94%, 175+)
 - [ ] Certification / award badges on the home page
