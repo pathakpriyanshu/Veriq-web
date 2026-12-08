@@ -1,0 +1,4 @@
+Temporary founder portraits from Unsplash. These are stock models, not the veriQ founders.
+Founder: https://unsplash.com/photos/mEZ3PoFGs_k (photo-1580489944761-15a19d654956)
+Co-founder: https://images.unsplash.com/photo-1560250097-0b93528c311a
+Replace founder.png and cofounder.png with the actual founder portraits before publishing.

@@ -1,10 +1,11 @@
 @import 'tailwindcss';
+@import './fonts.css';
 
 /* Brand tokens. Change these to rebrand the whole site. */
 @theme {
-  /* Neutral grotesque for text and card titles; serif only for big headlines (the PwC split) */
-  --font-sans: 'Public Sans', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  /* Plex pairs editorial headings with clear, practical body text. */
+  --font-sans: 'IBM Plex Sans', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'IBM Plex Serif', Georgia, serif;
 
   /* Olive and orange brand palette. */
   --color-navy: #2c3312; /* deep olive: headings, dark panels */
@@ -36,9 +37,9 @@
   h1, h2, h3, h4 {
     @apply tracking-tight text-balance text-navy;
   }
-  /* Serif for headlines only; smaller titles stay in the sans */
+  /* Display family for primary headings. */
   h1, h2 {
-    @apply font-heading;
+    @apply font-heading font-medium;
   }
   ::selection {
     @apply bg-brand/20;
@@ -60,7 +61,7 @@
     @apply text-sm font-semibold text-brand;
   }
   .section-title {
-    @apply mt-4 text-3xl leading-[1.15] font-semibold md:text-[2.75rem];
+    @apply mt-4 text-3xl leading-[1.2] font-medium md:text-[2.75rem];
   }
   .section-lead {
     @apply mt-5 text-lg leading-8 text-muted;
@@ -69,8 +70,13 @@
     @apply inline-flex items-center gap-2 text-sm font-semibold text-brand transition-colors hover:text-navy;
   }
   .link-arrow::after {
-    content: '\2192';
-    @apply transition-transform;
+    content: '';
+    width: 1.15rem;
+    height: 1.15rem;
+    flex-shrink: 0;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15m-6-6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: transform .3s cubic-bezier(.2,.7,.2,1);
   }
   .link-arrow:hover::after,
   .group:hover .link-arrow::after {
@@ -95,10 +101,6 @@
   .btn-white {
     @apply bg-white text-navy hover:bg-tint-blue;
   }
-  /* Pale accent button for tinted sections (PwC's light "Read more") */
-  .btn-soft {
-    @apply bg-brand-light text-navy hover:bg-brand hover:text-white;
-  }
   .btn-ghost-white {
     @apply border border-white/40 text-white hover:bg-white hover:text-navy;
   }
@@ -106,14 +108,6 @@
   /* Cards: square, hairline border, no heavy shadow */
   .card {
     @apply border border-line bg-white;
-  }
-
-  /* A grid whose cells are separated by 1px lines (the classic consulting "table" grid) */
-  .grid-lines {
-    @apply grid gap-px border border-line bg-line;
-  }
-  .grid-lines > * {
-    @apply bg-white;
   }
 
   /* Photo with a dark gradient so white text on top stays readable */
@@ -129,11 +123,6 @@
     @apply absolute inset-0 -z-10 bg-gradient-to-r from-navy-dark/90 via-navy-dark/80 to-navy-dark/65 md:via-navy-dark/60 md:to-navy-dark/10;
   }
 
-  /* Image zooms very slightly on hover inside a .group */
-  .img-zoom {
-    @apply transition-transform duration-700 ease-out group-hover:scale-[1.04];
-  }
-
   .bullet-list li {
     @apply relative py-1.5 pl-4 text-sm text-ink;
   }
@@ -141,14 +130,6 @@
     content: '';
     @apply absolute top-3.5 left-0 h-1.5 w-1.5 bg-brand;
   }
-  /* Service list: plain rows split by hairlines, like an index (no tick icons) */
-  .check-list {
-    @apply border-t border-line;
-  }
-  .check-list li {
-    @apply border-b border-line py-2.5 text-[15px] text-ink;
-  }
-
   /* Inner page header: navy band with a faint city photo */
   .page-hero {
     @apply relative isolate overflow-hidden bg-navy-dark py-16 md:py-24;
@@ -164,7 +145,7 @@
   }
   /* "!" = important, so these win over the text colour classes already on each page's hero */
   .page-hero h1 {
-    @apply font-normal! text-white!;
+    @apply font-bold! text-white!;
   }
   .page-hero p {
     @apply text-stone-300!;
@@ -209,9 +190,6 @@
   .field-input {
     @apply w-full border border-line bg-white px-3.5 py-3 text-sm text-ink placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/20 focus:outline-none;
   }
-  .field-input-dark {
-    @apply w-full border border-white/15 bg-white/5 px-3.5 py-3 text-sm text-white placeholder:text-stone-400 focus:border-brand focus:ring-2 focus:ring-brand/30 focus:outline-none;
-  }
   .field-input[aria-invalid='true'] {
     @apply border-red-500 focus:ring-red-500/20;
   }
@@ -227,35 +205,6 @@
     @apply visible translate-y-0 opacity-100;
   }
 
-  /* FAQ accordion built on <details>: hairline rows, no boxes */
-  .faq-item summary {
-    @apply flex cursor-pointer list-none items-center justify-between gap-6 px-5 py-5 text-lg font-medium text-navy;
-  }
-  .faq-item summary::-webkit-details-marker {
-    display: none;
-  }
-  .faq-item summary::after {
-    content: '+';
-    @apply font-sans text-2xl leading-none font-light text-brand;
-  }
-  .faq-item[open] summary::after {
-    content: '\2212';
-  }
-
-  /* Horizontal scrolling row of cards (Insights) */
-  .rail {
-    @apply flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-2;
-    scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar {
-    display: none;
-  }
-  .rail > * {
-    @apply snap-start;
-  }
-  .rail-btn {
-    @apply inline-flex h-11 w-11 items-center justify-center border border-navy/25 text-navy transition-colors hover:bg-navy hover:text-white disabled:pointer-events-none disabled:opacity-30;
-  }
 }
 
 /* Gentle fade-up as sections scroll into view. Only active when JS has run,
@@ -263,10 +212,10 @@
 @layer utilities {
   .js .reveal {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
     transition:
-      opacity 0.7s ease,
-      transform 0.7s ease;
+      opacity .6s ease,
+      transform .7s cubic-bezier(.2,.7,.2,1);
   }
   .js .reveal.is-visible {
     opacity: 1;
@@ -277,9 +226,6 @@
   }
   .js .reveal-delay-2 {
     transition-delay: 0.16s;
-  }
-  .js .reveal-delay-3 {
-    transition-delay: 0.24s;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -320,17 +266,18 @@
 .hero-content {
   display: grid;
   grid-template-rows: 1fr auto;
-  min-height: max(38rem, calc(100svh - 7.25rem));
+  min-height: max(38rem, calc(100svh - 5rem));
 }
 .hero-copy { align-self: center; padding-block: clamp(4rem, 9vh, 7.5rem); }
 .hero-copy h1 {
   color: #fffaf0;
-  font-size: clamp(3.5rem, 6.8vw, 7.4rem);
-  line-height: .99;
-  letter-spacing: -.055em;
-  font-weight: 400;
+  font-size: clamp(3.25rem, 5.8vw, 6.5rem);
+  font-family: var(--font-sans);
+  line-height: 1.06;
+  letter-spacing: -.04em;
+  font-weight: 500;
 }
-.hero-copy h1 em { display: block; color: #efe8b4; }
+.hero-copy h1 em { display: block; color: #efe8b4; font-style: normal; }
 .hero-copy > p { max-width: 46ch; margin-top: 1.55rem; line-height: 1.65; color: #faf8f0; font-size: clamp(1rem, 1.35vw, 1.2rem); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
 .hero-actions .btn-ghost-white { background-color: #16221c60; border-color: #ffffff9e; }
@@ -355,4 +302,16 @@
   .hero-footer { gap: .7rem; padding-block: .75rem; }
   .hero-promises { gap: .33rem 1rem; font-size: .72rem; }
   .hero-promises li { white-space: nowrap; }
+}
+
+/* Shared interaction details: one icon stroke and one easing curve. */
+.ui-icon { display: block; width: 20px; height: 20px; flex-shrink: 0; }
+.btn { min-height: 48px; transition: background-color .25s, border-color .25s, color .25s, transform .25s cubic-bezier(.2,.7,.2,1); }
+.btn:active { transform: translateY(1px); }
+.btn .ui-icon, .photo-overlay a > .ui-icon { transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.btn:hover .ui-icon { transform: translate(2px, -2px); }
+.photo-overlay a:hover > .ui-icon { transform: translateX(3px); }
+.eyebrow { font-size: .75rem; font-weight: 500; letter-spacing: .07em; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation-duration: 0s !important; }
 }

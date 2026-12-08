@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="Broadframe Consulting Group">
-  <!-- BF mark (from the hand sketch): inverted green B and orange F share one stem; the B's ends meet the F's left-hand bars. -->
-  <g transform="translate(2.5 0)">
-    <path d="M14 4 H11.5 C5 4 3 9 3 13 C3 17 5.5 20.5 8.5 22.25 C4.5 24 2.5 28 2.5 32.5 C2.5 39 7 44 12 44 H14 V38.5 H12 C9.5 38.5 8 36 8 32.5 C8 28.5 10 25 13 25 H14 V19.5 H12.5 C10 19.5 8.5 17 8.5 14 C8.5 11.5 10 9.5 12 9.5 H14 Z" fill="#617129"/>
-    <path d="M15 4 H37 V9.5 H26 V19.5 H34.5 V25 H26 V38.5 V44 H15 V38.5 H20.5 V25 H15 V19.5 H20.5 V9.5 H15 Z" fill="#fa8334"/>
-  </g>
-  <text x="54" y="24" font-family="'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#2c3312">Broadframe</text>
-  <text x="54.5" y="39" font-family="'Helvetica Neue', Arial, sans-serif" font-size="10" font-weight="600" letter-spacing="1.25" fill="#617129">CONSULTING GROUP</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="veriQ consultancy"><g><circle cx="23" cy="23" r="17" fill="none" stroke="#617129" stroke-width="5.5"/><path d="m18 23 5 5 11-12" fill="none" stroke="#fa8334" stroke-width="4" stroke-linecap="square"/><path d="m33 35 8 8" stroke="#fa8334" stroke-width="5.5"/></g><text x="55" y="29" font-family="Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.4" fill="#2c3312">veri<tspan fill="#fa8334">Q</tspan></text><text x="57" y="42" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.1" fill="#617129">CONSULTANCY</text></svg>

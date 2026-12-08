@@ -91,27 +91,6 @@ if ('IntersectionObserver' in window) {
   revealEls.forEach((el) => el.classList.add('is-visible'));
 }
 
-/* ---------- Horizontal card rows: arrow buttons + progress bar ---------- */
-document.querySelectorAll('[data-rail]').forEach((wrap) => {
-  const rail = wrap.querySelector('.rail');
-  const prev = wrap.querySelector('[data-rail-prev]');
-  const next = wrap.querySelector('[data-rail-next]');
-  const bar = wrap.querySelector('[data-rail-progress]');
-  const step = () => (rail.firstElementChild?.getBoundingClientRect().width || 300) + 24;
-
-  const update = () => {
-    const max = rail.scrollWidth - rail.clientWidth;
-    if (prev) prev.disabled = rail.scrollLeft <= 4;
-    if (next) next.disabled = rail.scrollLeft >= max - 4;
-    if (bar) bar.style.width = `${max > 0 ? Math.max(12, ((rail.scrollLeft + rail.clientWidth) / rail.scrollWidth) * 100) : 100}%`;
-  };
-  prev?.addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-  next?.addEventListener('click', () => rail.scrollBy({ left: step(), behavior: 'smooth' }));
-  rail.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-});
-
 /* ---------- Footer year ---------- */
 document.querySelectorAll('[data-year]').forEach((el) => (el.textContent = new Date().getFullYear()));
 
@@ -204,24 +183,3 @@ if (contactForm) {
     }
   });
 }
-
-/* Footer newsletter form */
-document.querySelectorAll('.newsletter-form').forEach((form) => {
-  const status = form.querySelector('.form-status');
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = form.querySelector('input[type=email]');
-    const consent = form.querySelector('input[name=consent]');
-    if (!email.checkValidity()) return setStatus(status, 'Please enter a valid email address.', 'error');
-    if (!consent.checked) return setStatus(status, 'Please tick the box to agree to the Privacy Policy.', 'error');
-
-    setStatus(status, 'Subscribing...', 'info');
-    try {
-      await sendForm(form);
-      form.reset();
-      setStatus(status, 'Thanks for subscribing.', 'success');
-    } catch (err) {
-      setStatus(status, err.message, 'error');
-    }
-  });
-});
