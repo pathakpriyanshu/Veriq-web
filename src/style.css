@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './fonts.css';
+@import './what-we-do.css';
 
 /* Brand tokens. Change these to rebrand the whole site. */
 @theme {

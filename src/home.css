@@ -1,5 +1,4 @@
 @import './why-veriq.css';
-@import './what-we-do.css';
 
 /* Homepage features, kept separate from the shared site styles. */
 .security-visual { position: relative; min-width: 0; min-height: 440px; background: radial-gradient(ellipse at 50% 45%, #e4e9cc 0, #f1f3e6 50%, #f1f3e600 73%); }

@@ -13,6 +13,12 @@ const pages = Object.fromEntries(
     .map((f) => [f.replace('.html', ''), resolve(root, f)]),
 );
 
+for (const entry of readdirSync(resolve(root, 'services'), { withFileTypes: true })) {
+  if (entry.isDirectory()) {
+    pages['services/' + entry.name] = resolve(root, 'services', entry.name, 'index.html');
+  }
+}
+
 // Replaces <!-- @include header.html --> with the contents of partials/header.html,
 // so the header and footer live in one place but every built page is plain HTML.
 function htmlPartials() {
