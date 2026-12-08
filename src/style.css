@@ -55,7 +55,7 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
   }
   .section {
-    @apply py-20 md:py-28;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
   }
   /* Small label above a section title */
   .eyebrow {
@@ -133,7 +133,7 @@
   }
   /* Inner page header: navy band with a faint city photo */
   .page-hero {
-    @apply relative isolate overflow-hidden bg-navy-dark py-16 md:py-24;
+    @apply relative isolate overflow-hidden bg-navy-dark py-12 md:py-16;
   }
   .page-hero::before {
     content: '';

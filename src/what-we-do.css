@@ -1,5 +1,4 @@
 .what-we-do {
-  padding-block: clamp(3rem, 6vw, 6rem);
   background: #fafbf6;
   color: var(--color-ink);
 }
@@ -16,9 +15,9 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: calc(2 * var(--gutter));
-  row-gap: 2.5rem;
+  row-gap: 1.75rem;
   max-width: 65rem;
-  margin: 3rem auto 0;
+  margin: 2rem auto 0;
   padding-block: .75rem;
 }
 .service-directory::before {
@@ -29,7 +28,7 @@
   background: #c7ceaf;
 }
 .service-entry { position: relative; }
-.service-entry:nth-child(even) { margin-top: 3.5rem; }
+.service-entry:nth-child(even) { margin-top: 2.5rem; }
 .service-entry::before {
   content: '';
   position: absolute;

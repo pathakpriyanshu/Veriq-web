@@ -6,7 +6,6 @@
   background: #fafbf7;
   overflow: hidden;
   font-family: var(--why-font);
-  padding-block: clamp(4.5rem, 7vw, 6rem);
 }
 .why-layout {
   display: grid;
