@@ -1,7 +1,6 @@
 const hero = document.querySelector('.finance-hero');
 const film = hero.querySelector('.hero-film');
 const toggle = hero.querySelector('.film-toggle');
-const label = toggle.querySelector('.film-label');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const portrait = matchMedia('(max-width: 767px) and (orientation: portrait)');
 
@@ -16,7 +15,7 @@ if (film.canPlayType('video/mp4')) {
   function showState() {
     const playing = !film.paused;
     toggle.dataset.playing = String(playing);
-    label.textContent = playing ? 'Pause film' : 'Play film';
+    toggle.setAttribute('aria-label', playing ? 'Pause film' : 'Play film');
   }
 
   function syncPlayback() {

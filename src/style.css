@@ -285,9 +285,9 @@
 .hero-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid #ffffff50; }
 .hero-promises { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .8rem; color: #fffaf0; }
 .hero-promises li::before { content: '✓'; color: #f9cb90; margin-right: .45rem; }
-.film-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; white-space: nowrap; cursor: pointer; font-size: .8rem; font-weight: 600; color: #fffaf0; }
+.film-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 50%; cursor: pointer; color: #fffaf0; }
 .film-toggle[hidden] { display: none; }
-.film-symbol { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #ffffffa8; background: #18231b66; }
+.film-symbol { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 50%; border: 1px solid #ffffffa8; background: #18231b66; }
 .film-symbol::before { content: ''; margin-left: 2px; border-left: 7px solid currentColor; border-block: 5px solid transparent; }
 .film-toggle[data-playing="true"] .film-symbol::before { box-sizing: border-box; margin: 0; width: 7px; height: 9px; border: 0; border-inline: 2px solid currentColor; }
 .film-toggle:hover .film-symbol { background: #ffffff30; }

@@ -1,0 +1,90 @@
+.what-we-do {
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  border-bottom: 1px solid #e0e5d5;
+  background: #fafbf7;
+  font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+.what-we-do h2 {
+  margin-bottom: clamp(2rem, 3vw, 2.75rem);
+  text-align: center;
+  font-family: inherit;
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  font-weight: 750;
+  letter-spacing: -.035em;
+  color: #2c3312;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.service-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #dce2d1;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.service-card h3 {
+  display: flex;
+  align-items: center;
+  min-height: 78px;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #dce2d1;
+  background: #edf1e3;
+  font-family: inherit;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 650;
+  letter-spacing: -.02em;
+  text-wrap: initial;
+  color: #2c3312;
+}
+
+.service-card:nth-child(3n + 2) h3 { background: #e8f0eb; }
+.service-card:nth-child(3n) h3 { background: #f4eddf; }
+.service-card h3 a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.service-capabilities {
+  display: grid;
+  gap: .625rem;
+  padding: 1.5rem;
+}
+
+.service-capabilities li {
+  position: relative;
+  padding-left: 1rem;
+  font-size: .9375rem;
+  line-height: 1.6;
+  font-weight: 400;
+  color: #3e4734;
+  overflow-wrap: break-word;
+}
+
+.service-capabilities li::before {
+  content: '';
+  position: absolute;
+  top: .65em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #718044;
+}
+
+.what-we-do :focus-visible { outline: 2px solid #617129; outline-offset: 4px; }
+
+@media (max-width: 1023px) {
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 639px) {
+  .services-grid { grid-template-columns: 1fr; gap: 1rem; }
+  .service-card h3 { min-height: auto; padding: 1.125rem 1.25rem; }
+  .service-capabilities { padding: 1.25rem; }
+}
