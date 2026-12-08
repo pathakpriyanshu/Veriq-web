@@ -6,15 +6,10 @@
   --font-sans: 'Public Sans', 'Helvetica Neue', Arial, ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
-  /* Olive + orange palette (from the suggested scheme: #2C3312, #617129, #E9E49D, #FA8334).
-     Olive does the everyday work; orange is the bold accent, used sparingly like PwC's orange.
-     Token names are kept from the first (blue) version so no page needed changing.
-     Blue version, to switch back: navy #1b2a5e, navy-dark #131e45, brand #2e8bc9,
-     brand-dark #2474aa, ink #1f2937, muted #5b6475, line #e2e6ee, soft #f4f6f9 */
+  /* Olive and orange brand palette. */
   --color-navy: #2c3312; /* deep olive: headings, dark panels */
   --color-navy-dark: #1d220c; /* near-black olive: footer, photo overlays */
   --color-brand: #617129; /* olive: links, labels, small accents */
-  --color-brand-dark: #4e5b20;
   --color-brand-light: #e9e49d; /* pale olive-cream: labels on dark, soft buttons */
   --color-accent: #fa8334; /* orange: main buttons and a few bold moments */
   --color-accent-hover: #fb9d5e;
@@ -64,9 +59,6 @@
   .eyebrow {
     @apply text-sm font-semibold text-brand;
   }
-  .section-head {
-    @apply mx-auto max-w-2xl text-center;
-  }
   .section-title {
     @apply mt-4 text-3xl leading-[1.15] font-semibold md:text-[2.75rem];
   }
@@ -115,12 +107,6 @@
   .card {
     @apply border border-line bg-white;
   }
-  .card-hover {
-    @apply transition duration-200 hover:border-navy/30 hover:shadow-[0_12px_32px_-12px_rgba(16,24,40,0.18)];
-  }
-  .icon-tile {
-    @apply flex h-11 w-11 shrink-0 items-center justify-center bg-tint-blue text-brand;
-  }
 
   /* A grid whose cells are separated by 1px lines (the classic consulting "table" grid) */
   .grid-lines {
@@ -155,7 +141,6 @@
     content: '';
     @apply absolute top-3.5 left-0 h-1.5 w-1.5 bg-brand;
   }
-  /* List with small check marks */
   /* Service list: plain rows split by hairlines, like an index (no tick icons) */
   .check-list {
     @apply border-t border-line;
@@ -306,4 +291,68 @@
       transition: none;
     }
   }
+}
+
+.finance-hero {
+  position: relative;
+  isolation: isolate;
+  background: #19251e;
+  color: #fffaf0;
+}
+.hero-media, .hero-media img, .hero-film, .finance-hero::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-media { z-index: -2; overflow: hidden; }
+.hero-media img, .hero-film { object-fit: cover; object-position: center; }
+.hero-film { opacity: 0; }
+.hero-film.has-frame { opacity: 1; }
+.finance-hero::before {
+  content: '';
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgb(12 22 18 / 78%), transparent 32%),
+    linear-gradient(90deg, rgb(10 22 18 / 88%) 0%, rgb(12 24 21 / 75%) 33%, rgb(12 24 21 / 32%) 68%, rgb(12 24 21 / 10%) 100%);
+}
+.hero-content {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-height: max(38rem, calc(100svh - 7.25rem));
+}
+.hero-copy { align-self: center; padding-block: clamp(4rem, 9vh, 7.5rem); }
+.hero-copy h1 {
+  color: #fffaf0;
+  font-size: clamp(3.5rem, 6.8vw, 7.4rem);
+  line-height: .99;
+  letter-spacing: -.055em;
+  font-weight: 400;
+}
+.hero-copy h1 em { display: block; color: #efe8b4; }
+.hero-copy > p { max-width: 46ch; margin-top: 1.55rem; line-height: 1.65; color: #faf8f0; font-size: clamp(1rem, 1.35vw, 1.2rem); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
+.hero-actions .btn-ghost-white { background-color: #16221c60; border-color: #ffffff9e; }
+.hero-actions .btn-ghost-white:hover { background: #fffaf0; }
+.hero-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-top: 1px solid #ffffff50; }
+.hero-promises { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .8rem; color: #fffaf0; }
+.hero-promises li::before { content: '✓'; color: #f9cb90; margin-right: .45rem; }
+.film-toggle { display: inline-flex; align-items: center; justify-content: center; gap: .6rem; min-height: 44px; white-space: nowrap; cursor: pointer; font-size: .8rem; font-weight: 600; color: #fffaf0; }
+.film-toggle[hidden] { display: none; }
+.film-symbol { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid #ffffffa8; background: #18231b66; }
+.film-symbol::before { content: ''; margin-left: 2px; border-left: 7px solid currentColor; border-block: 5px solid transparent; }
+.film-toggle[data-playing="true"] .film-symbol::before { box-sizing: border-box; margin: 0; width: 7px; height: 9px; border: 0; border-inline: 2px solid currentColor; }
+.film-toggle:hover .film-symbol { background: #ffffff30; }
+.finance-hero :focus-visible { outline: 2px solid #fffaf0; outline-offset: 4px; }
+@media (max-width: 767px) {
+  .hero-content { min-height: max(36rem, calc(100svh - 5rem)); }
+  .finance-hero::before {
+    background: linear-gradient(0deg, rgb(12 22 18 / 92%), rgb(12 22 18 / 75%) 45%, rgb(12 22 18 / 40%) 78%, rgb(12 22 18 / 20%));
+  }
+  .hero-copy { align-self: end; padding-block: 5.5rem 2.5rem; }
+  .hero-copy h1 { font-size: clamp(3rem, 9.6vw, 4.65rem); }
+  .hero-footer { gap: .7rem; padding-block: .75rem; }
+  .hero-promises { gap: .33rem 1rem; font-size: .72rem; }
+  .hero-promises li { white-space: nowrap; }
 }

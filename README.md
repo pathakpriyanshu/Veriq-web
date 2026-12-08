@@ -20,12 +20,12 @@ npm run build    # static site in dist/, upload anywhere (Netlify, Vercel, Cloud
 | Menu, dropdowns, form logic | `src/main.js` |
 | Form email key | `src/config.js` |
 | Images | `public/images/` |
+| Hero film and footage credits | `public/media/`, with playback in `src/hero-film.js` |
 
 ## Before going live, replace
 
 - [ ] Logo: `public/images/logo.svg` and `favicon.svg`
 - [ ] Company name "Broadframe Consulting Group" (search all files)
-- [ ] Hero illustration `public/images/hero.svg` and `placeholder.svg` images
 - [ ] Key Highlights numbers on the home page (40+, 94%, 175+)
 - [ ] Certification / award badges on the home page
 - [ ] Leadership and advisory board names and photos (`about.html`)

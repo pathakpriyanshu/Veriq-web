@@ -14,29 +14,29 @@
     -->
 
     <main id="main">
-      <!-- ============ Hero: full-width photo ============ -->
-      <section class="photo-overlay">
-        <img src="https://images.unsplash.com/photo-1549483249-f0b359d1e289?auto=format&fit=crop&w=2000&q=70" alt="" fetchpriority="high" />
-        <div class="container-site flex min-h-[min(80vh,760px)] flex-col justify-center py-24 md:py-32">
-          <div class="max-w-2xl">
-            <h1 class="reveal text-4xl leading-[1.08] font-normal text-white md:text-6xl">Accounting &amp; finance outsourcing for CPA, PE and finance teams</h1>
-            <p class="reveal reveal-delay-1 mt-6 max-w-xl text-lg leading-8 text-stone-200">
-              Your team, your workflows. Work directly with the people doing the work, with no layers in between. Secure, reviewed and delivered on time.
-            </p>
-            <div class="reveal reveal-delay-2 mt-9 flex flex-wrap gap-3">
-              <a href="/contact.html" class="btn btn-primary">Book a Free 20-min Call</a>
+      <section class="finance-hero" aria-labelledby="finance-title">
+        <div class="hero-media" aria-hidden="true">
+          <img src="/media/finance-film.webp" alt="" width="1600" height="900" fetchpriority="high" />
+          <video class="hero-film" muted playsinline loop preload="none" disablepictureinpicture></video>
+        </div>
+        <div class="container-site hero-content">
+          <div class="hero-copy">
+            <h1 id="finance-title">Smarter Finance. <em>Stronger Businesses.</em></h1>
+            <p>Empowering organizations with financial insight, AI-driven solutions and innovative strategies for a smarter future.</p>
+            <div class="hero-actions">
+              <a href="/contact.html" class="btn btn-primary">Book a Free 20-min Call <span aria-hidden="true">↗</span></a>
               <a href="/services.html" class="btn btn-ghost-white">Explore Services</a>
             </div>
-            <ul class="reveal reveal-delay-3 mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-white/20 pt-6 text-sm text-stone-200">
-              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-accent" aria-hidden="true"></span>Free pilot project</li>
-              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-accent" aria-hidden="true"></span>NDA on every engagement</li>
-              <li class="flex items-center gap-2"><span class="h-1.5 w-1.5 bg-accent" aria-hidden="true"></span>US &amp; UK hours overlap</li>
-            </ul>
+          </div>
+          <div class="hero-footer">
+            <ul class="hero-promises"><li>Free pilot project</li><li>NDA on every engagement</li><li>US &amp; UK hours overlap</li></ul>
+            <button class="film-toggle" type="button" hidden>
+              <span class="film-symbol" aria-hidden="true"></span><span class="film-label">Play film</span>
+            </button>
           </div>
         </div>
-        <!-- Simple flat accent block in the brand colour -->
-        <div class="absolute right-0 bottom-0 hidden h-3 w-1/3 bg-accent md:block" aria-hidden="true"></div>
       </section>
+      <script type="module" src="/src/hero-film.js"></script>
 
       <!-- ============ Tools strip ============ -->
       <section class="border-b border-line bg-white py-7">
