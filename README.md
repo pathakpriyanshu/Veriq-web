@@ -34,7 +34,9 @@ npm run build    # static site in dist/, upload anywhere (Netlify, Vercel, Cloud
 
 ## Homepage modules
 
-The homepage follows Hero → Why veriQ → Key Highlights → What We Do → Software → Founders → Contact. Shared sections live in `partials/why-veriq.html`, `partials/what-we-do.html`, `partials/software.html`, and `partials/founders.html`. Homepage styling is in `src/home.css`; the services overview uses `src/what-we-do.css` and a staggered two-column directory that stacks on mobile. Each heading links to a page under `services/`.
+The homepage follows Hero → Why veriQ → Key Highlights → What We Do → Software → Founders → Data Security → Contact. Shared sections live in `partials/why-veriq.html`, `partials/what-we-do.html`, `partials/software.html`, `partials/founders.html`, and `partials/data-security.html`. Homepage styling is in `src/home.css`; the services overview uses `src/what-we-do.css` and a staggered two-column directory that stacks on mobile. Each heading links to a page under `services/`.
+
+The Data Security section links to the article at `/about/data-security/`, also accessible through the desktop/mobile About Us menu, the About page and the footer. Its inline SVG illustration and article styles live in `src/data-security.css`. The copy follows the existing NDA, controlled-access and client-system commitments; review it against your actual engagement procedures when those change.
 
 - Replace `public/images/team/founder.png` and `cofounder.png` with the real portraits; update names in `partials/founders.html`. Stock photos are placeholders, with sources in the adjacent `CREDITS.txt`.
 - Edit the software list and its category attributes in `partials/software.html`. Wordmarks are text so they stay local and render without third-party image requests. Carousel behavior is in `src/software-carousel.js`. It supports filters, arrows, touch dragging, keyboard navigation and reduced motion; automatic scrolling pauses on hover or keyboard focus.

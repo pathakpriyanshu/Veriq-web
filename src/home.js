@@ -1,7 +1,9 @@
 import { initSoftwareCarousels } from './software-carousel.js';
+import { initHeroWordRotation } from './hero-word-rotation.js';
 import './home.css';
 
 initSoftwareCarousels();
+initHeroWordRotation();
 
 // Load the 3D feature only when it approaches the viewport.
 const visual = document.querySelector('[data-security-visual]');

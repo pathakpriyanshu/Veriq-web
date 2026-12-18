@@ -51,17 +51,18 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ---------- Highlight the current page in the nav ---------- */
-const currentPage = location.pathname.split('/').pop() || 'index.html';
+const normalizePage = (path) => path.replace(/\/index\.html$/, '/').replace(/\/$/, '') || '/';
+const currentPage = normalizePage(location.pathname);
 document.querySelectorAll('header a[href]').forEach((link) => {
-  const linkPage = link.getAttribute('href').split('#')[0].split('/').pop();
-  if (linkPage && linkPage === currentPage && link.classList.contains('nav-link')) {
+  const linkPage = normalizePage(link.getAttribute('href').split('#')[0]);
+  if (linkPage === currentPage && !link.getAttribute('href').includes('#')) {
     link.classList.add('text-brand');
     link.setAttribute('aria-current', 'page');
   }
 });
 document.querySelectorAll('.nav-group').forEach((group) => {
   const onThisPage = [...group.querySelectorAll('a')].some(
-    (a) => a.getAttribute('href').split('#')[0].split('/').pop() === currentPage,
+    (a) => normalizePage(a.getAttribute('href').split('#')[0]) === currentPage,
   );
   if (onThisPage) group.querySelector('.nav-trigger').classList.add('text-brand');
 });

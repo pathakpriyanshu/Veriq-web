@@ -13,9 +13,11 @@ const pages = Object.fromEntries(
     .map((f) => [f.replace('.html', ''), resolve(root, f)]),
 );
 
-for (const entry of readdirSync(resolve(root, 'services'), { withFileTypes: true })) {
-  if (entry.isDirectory()) {
-    pages['services/' + entry.name] = resolve(root, 'services', entry.name, 'index.html');
+for (const directory of ['services', 'about']) {
+  for (const entry of readdirSync(resolve(root, directory), { withFileTypes: true })) {
+    if (entry.isDirectory()) {
+      pages[directory + '/' + entry.name] = resolve(root, directory, entry.name, 'index.html');
+    }
   }
 }
 

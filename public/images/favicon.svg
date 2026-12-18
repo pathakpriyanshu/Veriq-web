@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="353 302 316 316" fill="#203DB5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="353 302 316 316">
+  <defs>
+    <linearGradient id="mark-blue" x1="567" y1="322" x2="511" y2="597" gradientUnits="userSpaceOnUse"><stop stop-color="#294EDE"/><stop offset="1" stop-color="#244AD9"/></linearGradient>
+    <linearGradient id="mark-light" x1="455" y1="322" x2="432" y2="537" gradientUnits="userSpaceOnUse"><stop stop-color="#648BFF"/><stop offset="1" stop-color="#5A84FD"/></linearGradient>
+  </defs>
   <rect x="353" y="302" width="316" height="316" rx="64" fill="#FFFFFF"/>
-  <path id="vq" d="M455 322L511 466L567 322C611 343 639 387 639 437V597H583V543C562 557 538 565 511 565C440.31 565 383 507.69 383 437C383 387 411 343 455 322Z"/>
+  <path id="vq" fill="url(#mark-blue)" d="M455 322L511 466L567 322C611 343 639 387 639 437V597H583V543C562 557 538 565 511 565C440.31 565 383 507.69 383 437C383 387 411 343 455 322Z"/>
+  <path fill="url(#mark-light)" d="M455 322L511 466L432 537C402 514 383 478 383 437C383 387 411 343 455 322Z"/>
 </svg>
