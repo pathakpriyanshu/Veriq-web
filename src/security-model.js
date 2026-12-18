@@ -10,11 +10,11 @@ export async function initSecurityModel(container) {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
   camera.position.set(0, 0.2, 9.8);
   camera.lookAt(0, 0, 0);
-  scene.add(new THREE.HemisphereLight(0xfff9dd, 0x414d20, 3));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x272727, 3));
   const key = new THREE.DirectionalLight(0xffffff, 4);
   key.position.set(-3, 4, 5);
   scene.add(key);
-  const edge = new THREE.DirectionalLight(0xfa8334, 3);
+  const edge = new THREE.DirectionalLight(0xB8B8B8, 3);
   edge.position.set(4, 0, 2);
   scene.add(edge);
 
@@ -29,9 +29,9 @@ export async function initSecurityModel(container) {
   shield.lineTo(-1.25, 0.98);
   shield.closePath();
   const geometry = new THREE.ExtrudeGeometry(shield, { depth: 0.26, bevelEnabled: true, bevelThickness: 0.1, bevelSize: 0.09, bevelSegments: 4, curveSegments: 36 });
-  const rim = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xa6b56e, metalness: 0.65, roughness: 0.28 }));
+  const rim = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xBDBDBD, metalness: 0.65, roughness: 0.28 }));
   sculpture.add(rim);
-  const inset = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x485821, metalness: 0.34, roughness: 0.36 }));
+  const inset = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0x163665, metalness: 0.34, roughness: 0.36 }));
   inset.scale.set(0.9, 0.9, 0.7);
   inset.position.z = 0.19;
   sculpture.add(inset);
@@ -44,16 +44,16 @@ export async function initSecurityModel(container) {
   check.lineTo(0.68, 0.31);
   check.lineTo(-0.1, -0.53);
   check.closePath();
-  const tick = new THREE.Mesh(new THREE.ExtrudeGeometry(check, { depth: 0.1, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3 }), new THREE.MeshStandardMaterial({ color: 0xfa8334, metalness: 0.25, roughness: 0.27 }));
+  const tick = new THREE.Mesh(new THREE.ExtrudeGeometry(check, { depth: 0.1, bevelEnabled: true, bevelSize: 0.025, bevelThickness: 0.025, bevelSegments: 3 }), new THREE.MeshStandardMaterial({ color: 0xFFFFFF, metalness: 0.25, roughness: 0.27 }));
   tick.position.z = 0.54;
   sculpture.add(tick);
   sculpture.rotation.set(-0.08, -0.25, -0.04);
 
   const orbit = new THREE.Group();
   orbit.rotation.set(1.12, 0.25, -0.32);
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0x8c9b59, transparent: true, opacity: 0.48 }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0x838383, transparent: true, opacity: 0.48 }));
   orbit.add(ring);
-  const node = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfa8334, metalness: 0.3, roughness: 0.25 }));
+  const node = new THREE.Mesh(new THREE.SphereGeometry(0.075, 16, 16), new THREE.MeshStandardMaterial({ color: 0x383838, metalness: 0.3, roughness: 0.25 }));
   node.position.x = 2.12;
   orbit.add(node);
   scene.add(orbit);

@@ -10,25 +10,25 @@
 
     <main id="main">
       <section class="finance-hero" aria-labelledby="finance-title">
-        <div class="hero-media" aria-hidden="true">
-          <img src="/media/finance-film.webp" alt="" width="1600" height="900" fetchpriority="high" />
-          <video class="hero-film" muted playsinline loop preload="none" disablepictureinpicture></video>
-        </div>
         <div class="container-site hero-content">
           <div class="hero-copy">
             <h1 id="finance-title">Smarter Finance. <em>Stronger Businesses.</em></h1>
             <p>Empowering organizations with financial insight, AI-driven solutions and innovative strategies for a smarter future.</p>
             <div class="hero-actions">
               <a href="/contact.html" class="btn btn-primary">Book a Free 20-min Call <!-- @include icon-arrow-up-right.html --></a>
-              <a href="/services.html" class="btn btn-ghost-white">Explore Services</a>
+              <a href="/services.html" class="btn btn-secondary">Explore Services</a>
             </div>
           </div>
-          <div class="hero-footer">
-            <ul class="hero-promises"><li>Free pilot project</li><li>NDA on every engagement</li><li>US &amp; UK hours overlap</li></ul>
-            <button class="film-toggle" type="button" aria-label="Play film" hidden>
-              <span class="film-symbol" aria-hidden="true"></span>
-            </button>
-          </div>
+          <ul class="hero-promises"><li>Free pilot project</li><li>NDA on every engagement</li><li>US &amp; UK hours overlap</li></ul>
+        </div>
+        <div class="hero-media">
+          <img class="scene-work" src="/media/finance-work.webp" alt="" width="1280" height="720" />
+          <img class="scene-city" src="/media/finance-film.webp" alt="" width="1600" height="900" fetchpriority="high" />
+          <img class="scene-team" src="/media/finance-team.webp" alt="" width="1280" height="720" />
+          <video class="hero-film" aria-hidden="true" muted playsinline loop preload="none" disablepictureinpicture></video>
+          <button class="film-toggle" type="button" aria-label="Play film" hidden>
+            <span class="film-symbol" aria-hidden="true"></span>
+          </button>
         </div>
       </section>
       <script type="module" src="/src/hero-film.js"></script>
@@ -37,25 +37,25 @@
 
       <!-- ============ Key highlights (PLACEHOLDER numbers) ============ -->
       <section class="grid lg:grid-cols-2" id="highlights" aria-label="Key highlights">
-        <div class="relative min-h-[240px] overflow-hidden lg:min-h-[440px]">
+        <div class="relative min-h-[240px] overflow-hidden bg-soft lg:min-h-[440px]">
           <img src="https://images.pexels.com/photos/8730273/pexels-photo-8730273.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Business professionals sharing ideas in a face-to-face team discussion" class="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" />
         </div>
-        <div class="flex items-center bg-[#4b5731] px-6 py-10 sm:px-10 lg:px-16 lg:py-14">
+        <div class="flex items-center bg-[#DEDEDD] text-ink px-6 py-10 sm:px-10 lg:px-16 lg:py-14">
           <div class="reveal w-full max-w-xl">
-            <h2 class="text-3xl font-semibold text-white md:text-[2.75rem] md:leading-[1.15]">Key Highlights</h2>
-            <p class="mt-4 leading-7 text-stone-300">Steady growth built on long-term client relationships.</p>
-            <dl class="mt-10 divide-y divide-white/15 border-y border-white/15">
+            <h2 class="text-4xl font-extrabold tracking-[-0.05em] text-black md:text-[3.5rem] md:leading-[1.15]">Key Highlights</h2>
+            <p class="mt-4 font-medium leading-7 text-neutral-700">Steady growth built on long-term client relationships.</p>
+            <dl class="mt-10 divide-y divide-black/20 border-y border-black/20">
               <div class="flex items-baseline justify-between gap-6 py-6">
-                <dt class="text-sm text-stone-100"><span class="block text-xs font-bold tracking-[0.16em] text-brand-light uppercase">Trust</span>US &amp; UK clients</dt>
-                <dd class="font-heading text-5xl font-normal text-accent md:text-6xl">40+</dd>
+                <dt class="text-sm font-medium"><span class="block text-xs font-bold tracking-[0.16em] text-neutral-600 uppercase">Trust</span>US &amp; UK clients</dt>
+                <dd class="font-heading text-5xl font-bold tracking-[-0.055em] text-black md:text-6xl">40+</dd>
               </div>
               <div class="flex items-baseline justify-between gap-6 py-6">
-                <dt class="text-sm text-stone-100"><span class="block text-xs font-bold tracking-[0.16em] text-brand-light uppercase">Quality</span>Client satisfaction score</dt>
-                <dd class="font-heading text-5xl font-normal text-accent md:text-6xl">94%</dd>
+                <dt class="text-sm font-medium"><span class="block text-xs font-bold tracking-[0.16em] text-neutral-600 uppercase">Quality</span>Client satisfaction score</dt>
+                <dd class="font-heading text-5xl font-bold tracking-[-0.055em] text-black md:text-6xl">94%</dd>
               </div>
               <div class="flex items-baseline justify-between gap-6 py-6">
-                <dt class="text-sm text-stone-100"><span class="block text-xs font-bold tracking-[0.16em] text-brand-light uppercase">People</span>Qualified professionals</dt>
-                <dd class="font-heading text-5xl font-normal text-accent md:text-6xl">175+</dd>
+                <dt class="text-sm font-medium"><span class="block text-xs font-bold tracking-[0.16em] text-neutral-600 uppercase">People</span>Qualified professionals</dt>
+                <dd class="font-heading text-5xl font-bold tracking-[-0.055em] text-black md:text-6xl">175+</dd>
               </div>
             </dl>
           </div>

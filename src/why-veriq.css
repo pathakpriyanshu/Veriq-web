@@ -1,11 +1,6 @@
-@import './why-fonts.css';
-
-/* This section has its own type scale; the shared site typography stays independent. */
 .why-veriq {
-  --why-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;
-  background: #fafbf7;
+  background: white;
   overflow: hidden;
-  font-family: var(--why-font);
 }
 .why-layout {
   display: grid;
@@ -15,11 +10,11 @@
 }
 .why-copy .section-title {
   margin-top: 0;
-  font-family: var(--why-font);
+  font-family: var(--font-heading);
   font-size: clamp(2.75rem, 4.6vw, 3.75rem);
   font-weight: 700;
   line-height: 1.1;
-  letter-spacing: -.025em;
+  letter-spacing: -.045em;
   text-wrap: initial;
 }
 .why-statement {
@@ -30,7 +25,7 @@
   letter-spacing: -.015em;
   color: var(--color-navy);
 }
-.why-statement > span { color: var(--color-brand); }
+.why-statement > span { color: var(--color-muted); }
 .why-copy .section-lead {
   max-width: 46ch;
   margin-top: 1.2rem;
@@ -38,13 +33,13 @@
   font-weight: 400;
   line-height: 1.85;
   letter-spacing: 0;
-  color: #50574a;
+  color: var(--color-muted);
 }
 .why-copy .why-link {
   margin-top: 1.8rem;
   padding-bottom: .55rem;
   gap: .9rem;
-  border-bottom: 1px solid #c3cbae;
+  border-bottom: 1px solid var(--color-line);
   font-size: .875rem;
   font-weight: 600;
   color: var(--color-navy);

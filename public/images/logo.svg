@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="48" viewBox="0 0 200 48" role="img" aria-label="veriQ consultancy"><g><circle cx="23" cy="23" r="17" fill="none" stroke="#617129" stroke-width="5.5"/><path d="m18 23 5 5 11-12" fill="none" stroke="#fa8334" stroke-width="4" stroke-linecap="square"/><path d="m33 35 8 8" stroke="#fa8334" stroke-width="5.5"/></g><text x="55" y="29" font-family="Arial, sans-serif" font-size="33" font-weight="700" letter-spacing="-1.4" fill="#2c3312">veri<tspan fill="#fa8334">Q</tspan></text><text x="57" y="42" font-family="Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="2.1" fill="#617129">CONSULTANCY</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1082" height="332" viewBox="363 285 1082 332" role="img" aria-labelledby="logo">
+  <title id="logo">veriq</title>
+  <g fill="#203DB5" fill-rule="evenodd">
+    <path id="vq" d="M455 322L511 466L567 322C611 343 639 387 639 437V597H583V543C562 557 538 565 511 565C440.31 565 383 507.69 383 437C383 387 411 343 455 322Z"/>
+    <path id="v" d="M693 375H743L788.5 490L834 375H884L812 545H765Z"/>
+    <path id="e" d="M1050 473H919C924 495 941 509 963 509C980 509 994 501 1003 485L1042 503C1026 532 998 549 962 549C912 549 873 510 873 459C873 409 912 370 962 370C1013 370 1051 408 1051 459C1051 464 1051 469 1050 473Z M919 441H1005C1000 421 983 407 962 407C941 407 924 421 919 441Z"/>
+    <path id="r" d="M1065 375H1106V396C1119 377 1141 368 1165 371V413C1129 406 1108 425 1108 456V545H1065Z"/>
+    <circle id="dot" cx="1203" cy="331" r="26"/>
+    <path id="i" d="M1181 375H1225V545H1181Z"/>
+    <path id="q" d="M1381 375H1425V597H1380V524C1366 540 1347 549 1323 549C1277 549 1242 509 1242 459C1242 410 1277 370 1323 370C1347 370 1366 379 1381 396Z M1333 410C1307 410 1287 431 1287 459C1287 487 1307 508 1333 508C1359 508 1379 487 1379 459C1379 431 1359 410 1333 410Z"/>
+  </g>
+</svg>

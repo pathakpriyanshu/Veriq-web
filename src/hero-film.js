@@ -56,7 +56,15 @@ if (film.canPlayType('video/mp4')) {
     if (resumeAt > 0 && resumeAt < film.duration) film.currentTime = resumeAt;
     resumeAt = 0;
   }, options);
+  // Each desktop panel displays its own shot of the three-scene film.
+  function positionScene() {
+    const t = film.currentTime;
+    const scene = t < 6.25 ? 'city' : t < 12.5 ? 'work' : 'team';
+    if (film.dataset.scene !== scene) film.dataset.scene = scene;
+  }
+  film.addEventListener('timeupdate', positionScene, options);
   film.addEventListener('playing', () => {
+    positionScene();
     film.classList.add('has-frame');
     showState();
   }, options);
@@ -76,5 +84,5 @@ if (film.canPlayType('video/mp4')) {
   if (import.meta.hot) import.meta.hot.dispose(dispose);
   showState();
   toggle.hidden = false;
-  observer.observe(hero);
+  observer.observe(film.closest('.hero-media'));
 }
